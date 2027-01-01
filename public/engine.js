@@ -5,7 +5,7 @@ export const lim=(x,n)=>typeof x==='string'?x.replace(/[\u0000-\u001f]/g,' ').tr
 export const slug=n=>'g-'+(norm(n).replace(/ /g,'-')||'guest');
 export const MAX=8;
 
-export const newRoom=(code,p,keep={})=>({v:2,code,phase:'lobby',round:0,leader:p.id,opts:{mode:'pick',worlds:W.map((_,i)=>i),deep:false,thread:true,vote:true,no:[],wv:3,...keep},players:[{...p,hue:0,score:0,m:false}],seats:[],order:[],out:[],cards:{},picks:{},theme:'',claim:null,undo:'',rp:{},used:[],recent:[],last:[],vote:null,ev:{k:'new',n:1}});
+export const newRoom=(code,p,keep={})=>{const r={v:2,code,phase:'lobby',round:0,leader:p.id,opts:{mode:'pick',worlds:W.map((_,i)=>i),deep:false,thread:true,vote:true,no:[],wv:3},players:[{...p,hue:0,score:0,m:false}],seats:[],order:[],out:[],cards:{},picks:{},theme:'',claim:null,undo:'',rp:{},used:[],recent:[],last:[],vote:null,ev:{k:'new',n:1}};acts.opts(r,p.id,{o:keep});return r};
 
 const P=(s,id)=>s.players.find(p=>p.id===id);
 export const inRound=s=>s.seats.filter(id=>P(s,id));
@@ -43,10 +43,10 @@ const dealFives=(s,key,skips)=>{s.cards={};s.offers={};s.picks={};s.key=key;s.th
   if(key)s.recent=[key,...(s.recent||[])].slice(0,12);s.phase='pick';s.ev={k:'fives'}};
 const deal=(s,key,skips)=>(s.opts.mode==='pick'?dealFives:dealAll)(s,key,skips);
 const play=s=>{s.phase='play';s.picks={};s.offers={}};
-const begin=(s,skips)=>{
+const begin=(s,skips,keepLast=true)=>{
   const here=s.players.filter(p=>!(s.opts.mode==='host'&&p.id===s.leader));
   if(here.length<2)return'You need at least two people guessing.';
-  if(Object.keys(s.cards).length)s.last=inRound(s).map(id=>({p:P(s,id).name,n:s.cards[id]?.n||'',s:s.cards[id]?.s||''}));
+  if(keepLast&&Object.keys(s.cards).length)s.last=inRound(s).map(id=>({p:P(s,id).name,n:s.cards[id]?.n||'',s:s.cards[id]?.s||''}));
   clear(s);s.round++;s.seats=here.map(p=>p.id);s.first=s.seats[(s.round-1)%s.seats.length];
   if(s.opts.mode!=='host'){
     if(s.opts.thread&&s.opts.vote){s.phase='vote';s.vote={o:offer(s,3),v:{}};if(s.vote.o.length<2)return deal(s,s.vote.o[0]||'',skips);s.ev={k:'vote'};return}
@@ -80,9 +80,9 @@ export const acts={
   choose(s,me,m){if(s.phase!=='vote'||me!==s.leader||m.round!==s.round)return false;return deal(s,themeKeys(s).includes(m.key)?m.key:s.vote.o[rnd(s.vote.o.length)],m.skips)},
   more(s,me){if(s.phase!=='vote'||me!==s.leader)return false;s.recent=[...s.vote.o,...(s.recent||[])].slice(0,15);s.vote={o:offer(s,3),v:{}};s.ev={k:'more'}},
   // Swap one person's card, keeping the category. Anyone but the person wearing it can judge, and the room runner can do it for anybody.
-  swap(s,me,m){const id=m.id;if(s.phase!=='play'||m.round!==s.round||m.n!==s.cards[id]?.n||!openSeats(s).includes(id)||s.claim)return false;if(me===id&&me!==s.leader)return'Ask a friend to swap yours.';const c=draw(s,id,s.key||'',m.skips);if(!c)return'No other cards fit this category.';s.cards[id]=c;s.undo='';s.ev={k:'swap',id}},
+  swap(s,me,m){const id=m.id;if(s.phase!=='play'||m.round!==s.round||!openSeats(s).includes(id)||s.claim)return false;if(me===id){if(me!==s.leader)return'Ask a friend to swap yours.';if(m.n!=null)return false}else if(m.n!==s.cards[id]?.n)return false;const c=draw(s,id,s.key||'',m.skips);if(!c)return'No other cards fit this category.';s.cards[id]=c;s.undo='';s.ev={k:'swap',id}},
   // New category, same round, if nobody has guessed yet.
-  recat(s,me,m){if(s.phase!=='play'||me!==s.leader||m.round!==s.round||s.opts.mode==='host')return false;bank(s);if(!s.order.length)s.round--;const v=s.opts.vote,t=s.opts.thread;s.opts.vote=s.opts.thread=true;const r=begin(s,m.skips);s.opts.vote=v;s.opts.thread=t;return r},
+  recat(s,me,m){if(s.phase!=='play'||me!==s.leader||m.round!==s.round||s.opts.mode==='host')return false;const keepLast=!!s.order.length;bank(s);if(!keepLast)s.round--;const v=s.opts.vote,t=s.opts.thread;s.opts.vote=s.opts.thread=true;const r=begin(s,m.skips,keepLast);s.opts.vote=v;s.opts.thread=t;return r},
   // Fix a mis-tap on the score.
   points(s,me,m){const p=P(s,m.id);if(!p||me!==s.leader||![1,-1].includes(m.by)||p.score+m.by<0)return false;p.score+=m.by;s.undo='';s.bank={[p.id]:{name:p.name,pts:m.by,wins:0,rounds:0}}},
   again(s,me,m){if(!['play','done'].includes(s.phase)||m.round!==s.round||s.opts.mode==='host'&&me!==s.leader)return false;bank(s);return begin(s,m.skips)},
@@ -90,7 +90,7 @@ export const acts={
   // Friends with no buttons say their number out loud and whoever runs the room taps it, never seeing the card behind it.
   pick(s,me,m){const id=m.id||me;if(s.phase!=='pick'||s.opts.mode==='host'||m.round!==s.round||!inRound(s).includes(id)||s.picks[id]||id!==me&&me!==s.leader)return false;
     const o=s.offers?.[id]||[],i=m.i==='any'?rnd(o.length||1):m.i,n=id===me&&m.n?lim(m.n,40):o[i]?.n;if(!n)return false;
-    if(Object.values(s.cards).some(c=>norm(c.n)===norm(n)))return'Somebody already has that one. Pick another.';
+    if(Object.entries(s.cards).some(([k,c])=>k!==me&&norm(c.n)===norm(n)))return'Somebody already has that one. Pick another.';
     s.picks[id]=1;s.cards[pickTarget(s,id)]=card(n);s.used.push(n);s.used=s.used.slice(-500);if(inRound(s).every(x=>s.picks[x])){play(s);s.ev={k:'round'}}else s.ev={k:'picked',id}},
   five(s,me,m){const id=m.id||me;if(s.phase!=='pick'||s.opts.mode==='host'||m.round!==s.round||!s.offers?.[id]||s.picks[id]||id!==me&&me!==s.leader)return false;
     const o=five(s,id,m.skips);if(!o.length)return'There are no more cards in this category.';s.used.push(...s.offers[id].map(c=>c.n));s.used=s.used.slice(-500);s.offers[id]=o;s.ev={k:'fives',id}},
@@ -109,7 +109,7 @@ export const acts={
     if(s.leader===id){const l=s.players.find(p=>!p.m);if(!l){s.gone=true;return}s.leader=l.id}
     if(s.claim?.id===id)s.claim=null;
     if(s.phase==='pick'||s.phase==='vote'){clear(s);s.phase='lobby';s.seats=[]}
-    else if(s.phase==='play'){s.order=s.order.filter(x=>x!==id);if(inRound(s).length<2)finish(s);else maybeOver(s)}
+    else if(s.phase==='play'){s.order=s.order.filter(x=>x!==id);if(inRound(s).length<2){if(!s.order.length){clear(s);s.phase='lobby';s.seats=[]}else finish(s)}else maybeOver(s)}
     s.ev={k:'left'}}
 };
 // What each round adds to the all-time scoreboard.

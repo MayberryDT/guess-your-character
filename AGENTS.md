@@ -7,27 +7,26 @@
 - **Audience, meaning, and voice:** [COPYWRITING.md](COPYWRITING.md)
 - **Creative direction:** [juice.md](juice.md)
 
-Start with [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) before changing code or adding features. Do not start implementing until Tyler authorizes kicking off the implementation plan.
+Start with [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) before changing code or adding features.
 
 ## Creative work
 
 For creative, visual, motion, audio, or copy work, read [juice.md](juice.md) and only the linked directions relevant to the task. Use `make-it-juicy` to apply them within scope; update useful discoveries, affected state, and stale guidance as part of that work. Routine unrelated maintenance need not load the creative record.
 
-## Local run and checks (current baseline at `2ae9c6c`)
+## Local run, checks, and deploy
 
-No build step or package install is required for the current static baseline. Once the Cloudflare migration lands, update this section with `wrangler dev` and E2E commands.
+Zero bundler or `package.json` install is required.
 
-- **Serve locally (`index.html` uses ES modules):** `python3 -m http.server 8000 --bind 127.0.0.1`
-- **Direct offline mode (until `one.html` is merged):** open `one.html` in a browser.
-- **Static syntax checks:** `node --check deck.js && node --check engine.js && node --check app.js`
-- **Cloudflare CLI (already installed & authenticated on this host):** `npx --no-install wrangler`
-- **Browser verification:** use currently patched system Chromium with its sandbox enabled (never disable the sandbox or use unverified bundled browsers). Check both desktop (`1280x820`) and mobile (`390x844`) viewports when changing UI.
+- **Local dev server (Worker + Durable Objects + Static Assets):** `npx --no-install wrangler dev --port 8787 --local` (requires gitignored `.dev.vars` containing `GROUP_INVITE_TOKEN=<token>`).
+- **Syntax checks:** `for f in src/worker.js public/app.js public/one.js public/shared.js public/deck.js public/engine.js; do node --check "$f"; done`
+- **Deploy:** `npx --no-install wrangler deploy` (deploys to `https://guesswho.tylermayberry.dev`). Secret `GROUP_INVITE_TOKEN` is managed via `wrangler secret put GROUP_INVITE_TOKEN`.
+- **Browser verification:** use currently patched system Chromium with its sandbox enabled (never disable the sandbox or use unverified bundled browsers). Check desktop (`1280x820`) and mobile (`390x844`) viewports when changing UI.
 
 ## Key constraints
 
-- **Stack:** Zero-bundler vanilla HTML/CSS/JS frontend + one plain-JS Cloudflare Worker with SQLite-backed Durable Objects (Free plan).
-- **Target deployment:** `https://guesswho.tylermayberry.dev` (Cloudflare Workers Static Assets + custom domain). Deployment is pre-authorized *after* local E2E checks pass during an authorized implementation run.
-- **Secrets & public repo:** `https://github.com/MayberryDT/guess-your-character` stays **public** on `main`. Never commit `GROUP_INVITE_TOKEN`, device tokens, private friend-group cards, or `.dev.vars`.
+- **Stack:** Zero-bundler vanilla HTML/CSS/JS frontend (`public/`) + one plain-JS Cloudflare Worker (`src/worker.js`) with SQLite-backed Durable Objects (`GroupHub`, `GameRoom` with WebSocket Hibernation) on the Free plan. `public/deck.js` and `public/engine.js` are shared by both browser and Worker.
+- **Secrets & public repo:** `https://github.com/MayberryDT/guess-your-character` stays **public** on `main`. Never commit `GROUP_INVITE_TOKEN`, device tokens, private friend-group cards, `.dev.vars`, or `.wrangler/`.
+- **Audio:** `public/sfx/sprite.{webm,mp3,json}` is generated offline via [earshot](https://github.com/Leonxlnx/earshot) and served as immutable static assets. Do not add Python as a runtime dependency.
 - **Voice calls:** Players use Discord; do not build voice chat into the game.
-- **Favicon & art:** Keep `assets/icon.svg` aligned with the game (used by T3 Code via `faviconPath`). Keep public-domain Wikimedia attributions in `ART` for all bundled portraits in `art/`.
-- **Testing:** Verify observable behavior via E2E/browser flows; list failure cases before writing code if isolation is needed. Never add unit tests after implementation or tautological tests.
+- **Favicon & art:** Keep `public/assets/icon.svg` aligned with the game (used by T3 Code via `faviconPath`). Keep public-domain Wikimedia attributions in `ART` inside `public/shared.js`.
+- **Testing:** Verify observable behavior via E2E/browser flows; enumerate failure cases before writing code if isolation is needed. Never add unit tests after implementation or tautological tests.

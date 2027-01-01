@@ -132,7 +132,20 @@ Zac|Zaun|n
 Ziggs|Bandle City|n
 Zilean|Runeterra|m
 Zoe|Targon|mk
-Zyra|Ixtal|vnm`],
+Zyra|Ixtal|vnm
+Briar|Noxus|vbn
+Hwei|Ionia|m
+Smolder|Runeterra|nfk
+Aurora|Freljord|nmh
+Ambessa|Noxus|vb
+Mel|Piltover|my
+Naafiri|Shurima|vnab
+Bel'Veth|The Void|vnf
+K'Sante|Shurima|b
+Milio|Ixtal|mk
+Nilah|Bilgewater|mb
+Renata Glasc|Zaun|v
+Vex|Shadow Isles|vmnh`],
 ['Anime and manga',`Goku|Dragon Ball|nf
 Vegeta|Dragon Ball|nfy
 Frieza|Dragon Ball|vnfy
@@ -303,7 +316,33 @@ Tsunade|Naruto|
 *Konan|Naruto|vf
 *Hashirama Senju|Naruto|
 *Killer Bee|Naruto|b
-*Boruto Uzumaki|Naruto|k`],
+*Boruto Uzumaki|Naruto|k
+Okarun|Dandadan|km
+Momo Ayase|Dandadan|km
+Turbo Granny|Dandadan|vnam
+Sung Jinwoo|Solo Leveling|mb
+Maomao|The Apothecary Diaries|k
+Marcille|Delicious in Dungeon|mn
+Laios|Delicious in Dungeon|b
+Senshi|Delicious in Dungeon|nh
+Mob|Mob Psycho 100|km
+Reigen Arataka|Mob Psycho 100|
+Power|Chainsaw Man|vnb
+Makima|Chainsaw Man|vm
+Megumi Fushiguro|Jujutsu Kaisen|km
+Nobara Kugisaki|Jujutsu Kaisen|k
+Toji Fushiguro|Jujutsu Kaisen|vb
+Thorfinn|Vinland Saga|bk
+Askeladd|Vinland Saga|vb
+David Martinez|Cyberpunk: Edgerunners|kg
+Lucy|Cyberpunk: Edgerunners|k
+Rebecca|Cyberpunk: Edgerunners|kg
+Giorno Giovanna|JoJo's Bizarre Adventure|km
+Joseph Joestar|JoJo's Bizarre Adventure|
+Rimuru Tempest|That Time I Got Reincarnated as a Slime|nmyu
+Hinata Shoyo|Haikyuu!!|k
+Isagi Yoichi|Blue Lock|k
+Suletta Mercury|Mobile Suit Gundam|kr`],
 ['Movies',`Darth Vader|Star Wars|vhxcb
 Yoda|Star Wars|nb
 Chewbacca|Star Wars|ng
@@ -516,7 +555,29 @@ Boromir|The Lord of the Rings|b
 *The Balrog|The Lord of the Rings|vnm
 *Shelob|The Lord of the Rings|vna
 *The Witch-king of Angmar|The Lord of the Rings|vybxh
-*Gríma Wormtongue|The Lord of the Rings|v`],
+*Gríma Wormtongue|The Lord of the Rings|v
+Paul Atreides|Dune|yb
+Furiosa|Mad Max|g
+Miles Morales|Spider-Man: Into the Spider-Verse|kx
+Kuzco|The Emperor's New Groove|ya
+Yzma|The Emperor's New Groove|v
+Kronk|The Emperor's New Groove|
+Hades|Hercules|vmnu
+Tai Lung|Kung Fu Panda|vabn
+Master Oogway|Kung Fu Panda|an
+Master Shifu|Kung Fu Panda|an
+Tigress|Kung Fu Panda|anb
+Syndrome|The Incredibles|vc
+Frozone|The Incredibles|m
+EVE|WALL-E|rfnu
+Joy|Inside Out|n
+Sadness|Inside Out|nu
+Anxiety|Inside Out 2|n
+Lotso|Toy Story 3|vn
+Bing Bong|Inside Out|na
+Maverick|Top Gun|h
+Agent Smith|The Matrix|vg
+Arthur Fleck|Joker|v`],
 ['TV and cartoons',`SpongeBob SquarePants|SpongeBob SquarePants|n
 Patrick Star|SpongeBob SquarePants|an
 Squidward Tentacles|SpongeBob SquarePants|an
@@ -696,7 +757,32 @@ Pearl Krabs|SpongeBob SquarePants|nak
 *DoodleBob|SpongeBob SquarePants|vn
 *King Neptune|SpongeBob SquarePants|nym
 *The Krusty Krab|SpongeBob SquarePants|n
-*Old Man Jenkins|SpongeBob SquarePants|na`],
+*Old Man Jenkins|SpongeBob SquarePants|na
+Billy Butcher|The Boys|g
+Invincible|Invincible|fkc
+Atom Eve|Invincible|fmkc
+Ted Lasso|Ted Lasso|
+Gustavo Fring|Breaking Bad|v
+Mike Ehrmantraut|Breaking Bad|g
+Lalo Salamanca|Better Call Saul|vg
+Bob Belcher|Bob's Burgers|
+Tina Belcher|Bob's Burgers|k
+Louise Belcher|Bob's Burgers|kh
+Sterling Archer|Archer|g
+Leslie Knope|Parks and Recreation|
+April Ludgate|Parks and Recreation|
+Charlie Kelly|It's Always Sunny in Philadelphia|
+Dennis Reynolds|It's Always Sunny in Philadelphia|v
+Frank Reynolds|It's Always Sunny in Philadelphia|
+Pam Beesly|The Office|
+Todd Chavez|BoJack Horseman|h
+Mr. Peanutbutter|BoJack Horseman|an
+Bingo|Bluey|ank
+Bandit|Bluey|an
+Pim|Smiling Friends|n
+Mr. Boss|Smiling Friends|
+Silco|Arcane|v
+Jaskier|The Witcher|`],
 ['Nintendo games',`Mario|Super Mario|h
 Luigi|Super Mario|h
 Princess Peach|Super Mario|y
@@ -885,7 +971,9 @@ The Shredder|Teenage Mutant Ninja Turtles|vhxbc
 Homelander|The Boys|vfc
 Odie|Garfield|an
 Linus|Peanuts|k
-Lucy van Pelt|Peanuts|k`],
+Lucy van Pelt|Peanuts|k
+Miguel O'Hara|Marvel|xb
+The Spot|Marvel|vn`],
 ['Mascots and legends',`Ronald McDonald|McDonald's|
 Tony the Tiger|Frosted Flakes|an
 The Green M&M|M&M's|n
@@ -916,7 +1004,6 @@ Pinocchio|Pinocchio|nk
 The Cheshire Cat|Alice in Wonderland|anm
 The Mad Hatter|Alice in Wonderland|h
 Count Chocula|Count Chocula|nc
-Smokey Bear|US Forest Service|anh
 Hatsune Miku|Vocaloid|k
 Hello Kitty|Sanrio|
 Duo the owl|Duolingo|anf
@@ -967,7 +1054,10 @@ Zorro|Zorro|xbhc
 Moby Dick|Moby-Dick|an
 Cthulhu|H. P. Lovecraft|vnf
 Alice|Alice in Wonderland|k
-The Queen of Hearts|Alice in Wonderland|vy`],
+The Queen of Hearts|Alice in Wonderland|vy
+Grimace|McDonald's|n
+Gritty|Philadelphia Flyers|n
+Smokey Bear|US Forest Service|anh`],
 ['Action and adventure games',`Sonic the Hedgehog|Sonic the Hedgehog|anu
 Tails|Sonic the Hedgehog|anfk
 Knuckles|Sonic the Hedgehog|an
@@ -1054,7 +1144,18 @@ Kazuma Kiryu|Yakuza|
 *A House of the Dead zombie|The House of the Dead|vn
 *Vectorman|Vectorman|rng
 *The werewolf from Altered Beast|Altered Beast|na
-*Amigo the monkey|Samba de Amigo|nah`],
+*Amigo the monkey|Samba de Amigo|nah
+Johnny Silverhand|Cyberpunk 2077|g
+Dutch van der Linde|Red Dead Redemption 2|vg
+Carl Johnson|Grand Theft Auto: San Andreas|g
+Ender Dragon|Minecraft|vnf
+The Warden|Minecraft|vn
+Alex|Minecraft|
+Herobrine|Minecraft|vn
+Jonesy|Fortnite|g
+Fishstick|Fortnite|na
+Crazy Dave|Plants vs. Zombies|h
+Peashooter|Plants vs. Zombies|n`],
 ['RPGs',`Cloud Strife|Final Fantasy VII|bm
 Sephiroth|Final Fantasy VII|vbf
 Tifa Lockhart|Final Fantasy VII|
@@ -1107,7 +1208,16 @@ Vol'jin|World of Warcraft|nm
 Hogger|World of Warcraft|vn
 Kael'thas|World of Warcraft|vnmy
 Tyrande Whisperwind|World of Warcraft|nm
-Triss Merigold|The Witcher 3|m`],
+Triss Merigold|The Witcher 3|m
+Gale|Baldur's Gate 3|m
+Lae'zel|Baldur's Gate 3|nb
+Wyll|Baldur's Gate 3|mb
+Minthara|Baldur's Gate 3|vnb
+Starscourge Radahn|Elden Ring|vybn
+Blaidd|Elden Ring|nab
+Clive Rosfield|Final Fantasy XVI|bm
+Ichiban Kasuga|Yakuza: Like a Dragon|
+9S|NieR: Automata|rxb`],
 ['Fighting games',`Ryu|Street Fighter|
 Ken Masters|Street Fighter|
 Chun-Li|Street Fighter|
@@ -1137,8 +1247,6 @@ Yoshimitsu|Tekken|xb
 Nina Williams|Tekken|g
 Eddy Gordo|Tekken|
 *Kuma|Tekken|an
-Terry Bogard|Fatal Fury|h
-Mai Shiranui|Fatal Fury|
 *Nightmare|Soulcalibur|vbhx
 *Ivy Valentine|Soulcalibur|b
 *Mitsurugi|Soulcalibur|b
@@ -1148,7 +1256,10 @@ Mai Shiranui|Fatal Fury|
 *Baraka|Mortal Kombat|vnb
 *Kung Lao|Mortal Kombat|h
 *Morrigan Aensland|Darkstalkers|nfy
-*Panda|Tekken|an`],
+*Panda|Tekken|an
+Terry Bogard|Fatal Fury|h
+Juri Han|Street Fighter|v
+Mai Shiranui|Fatal Fury|`],
 ['Shooters',`Master Chief|Halo|hxg
 Cortana|Halo|nu
 The Arbiter|Halo|nbgh
@@ -1185,7 +1296,16 @@ Jett|Valorant|b
 *Cayde-6|Destiny|rngh
 *Wraith|Apex Legends|g
 *Tachanka|Rainbow Six Siege|gh
-*Sergeant Johnson|Halo|gh`],
+*Sergeant Johnson|Halo|gh
+Omen|Valorant|vxnc
+Sage|Valorant|m
+Cypher|Valorant|hxg
+Reyna|Valorant|vm
+Viper|Valorant|vx
+Killjoy|Valorant|h
+Hanzo|Overwatch|b
+Junkrat|Overwatch|vg
+Soldier: 76|Overwatch|gx`],
 ['Indie and horror games',`Sans|Undertale|n
 Papyrus|Undertale|n
 Toriel|Undertale|nmy
@@ -1224,7 +1344,17 @@ The Lamb|Cult of the Lamb|anbc
 *Ralsei|Deltarune|nmk
 *Isaac Clarke|Dead Space|hx
 *The Merchant|Resident Evil 4|x
-*Springtrap|Five Nights at Freddy's 3|vrn`],
+*Springtrap|Five Nights at Freddy's 3|vrn
+Zote|Hollow Knight|nxb
+Quirrel|Hollow Knight|nxb
+Chica|Five Nights at Freddy's|vrna
+Bonnie|Five Nights at Freddy's|vrna
+Mugman|Cuphead|n
+King Dice|Cuphead|vn
+The Devil|Cuphead|vn
+Ori|Ori and the Blind Forest|nf
+Melinoë|Hades II|m
+Thanatos|Hades|vfc`],
 ['Food and drink',`Pizza|Meal|
 Hamburger|Meal|
 Hot dog|Meal|
@@ -1462,7 +1592,15 @@ Elvis Presley|Singer|
 Marilyn Monroe|Film star|
 Babe Ruth|Baseball player|h
 Muhammad Ali|Boxer|
-Socrates|Philosopher|`],
+Socrates|Philosopher|
+Bob Ross|Painter|
+Mr. Rogers|TV host|
+Steve Irwin|Conservationist|
+Bill Nye|Science educator|
+Ada Lovelace|Mathematician|
+Michael Jordan|Basketball legend|
+Gordon Ramsay|Chef|
+Tony Hawk|Skateboarder|`],
 ['Places and landmarks',`The Eiffel Tower|Paris, France|
 The Statue of Liberty|New York, USA|
 The Great Wall of China|China|
@@ -1511,16 +1649,16 @@ export const C=[];W.forEach(([w,t],i)=>t&&t.split('\n').forEach(l=>{const[n,s,g]
 export const TAGS={B:"Saitama|Aang|Homer Simpson|Charlie Brown|Voldemort|Kratos|Agent 47|Lex Luthor|Professor X|Dr. Eggman|Walter White|Gru|Krillin|Master Roshi|Mr. Clean|Caillou|Squidward Tentacles|Dhalsim|Sagat|Shrek|Braum|Ryze|Singed|Humpty Dumpty|Megamind|Thanos|Popeye|Dr. Evil|Piccolo|Mr. Burns|Mr. Freeze|Bald eagle|Elmer Fudd|Gollum|Dr. Mundo|Darth Maul|Jack Skellington|Tommy Pickles",
 N:"Kirby|Patrick Star|Creeper|Jigglypuff|Finn the Human|Bender|Krillin|Boo|Crewmate|R2-D2|WALL-E|The Michelin Man|The Green M&M|Eric Cartman|Kenny McCormick|Stan Marsh|Butters|Cookie Monster|Kermit the Frog|Goomba|Slime|Bomberman|Astro Bot|Clippy|A Minion|Baymax|Mike Wazowski|Gengar|Voldemort|Ditto|Towelie|Plankton|Wilson the volleyball|Jellyfish|Octopus",
 R:"Elmo|Knuckles|Hellboy|Mr. Krabs|The Flash|Deadpool|Lightning McQueen|Kool-Aid Man|Diablo|Sebastian|Clifford the Big Red Dog|Iago|Super Meat Boy|Santa Claus|Karlach|Mushu|Magikarp|Daredevil|Tomato|Strawberry|Cherry|Apple|Ketchup|Lobster|Fire extinguisher|Mars|Shy Guy",
-G:"Shrek|Yoda|Kermit the Frog|The Hulk|Luigi|Link|Green Goblin|Creeper|Piccolo|Grogu|The Grinch|Mike Wazowski|Michelangelo|Leonardo|Raphael|Donatello|Yoshi|The Green M&M|Oscar the Grouch|Blanka|Master Chief|Thrall|Duo the owl|Slimer|Tingle|Peter Pan|Robin Hood|Frogger|The Geico Gecko|The Jolly Green Giant|Beast Boy|Gamora|Cell|Plankton|King K. Rool|Broccoli|Pickle|Avocado|Watermelon|Alligator|Bullfrog|The Statue of Liberty|Rex|Cthulhu",
+G:"Shrek|Yoda|Kermit the Frog|The Hulk|Luigi|Link|Green Goblin|Creeper|Piccolo|Grogu|The Grinch|Mike Wazowski|Michelangelo|Leonardo|Raphael|Donatello|Yoshi|The Green M&M|Oscar the Grouch|Blanka|Master Chief|Thrall|Duo the owl|Slimer|Tingle|Peter Pan|Robin Hood|Frogger|The Geico Gecko|The Jolly Green Giant|Beast Boy|Gamora|Cell|Plankton|King K. Rool|Broccoli|Pickle|Avocado|Watermelon|Alligator|Bullfrog|The Statue of Liberty|Rex|Cthulhu|Smolder|Peashooter|Viper|Lae'zel|Okarun",
 Y:"Pikachu|SpongeBob SquarePants|Homer Simpson|Bart Simpson|Lisa Simpson|Pac-Man|Ms. Pac-Man|Winnie-the-Pooh|Tweety|Big Bird|A Minion|Jake the Dog|Psyduck|Peely|Bumblebee|C-3PO|Pluto|Odie|Banana|Lemon|Corn on the cob|Mustard|Mac and cheese|French fries|Rubber duck|Popcorn",
-K:"Kirby|Patrick Star|Princess Peach|Jigglypuff|Courage|Peppa Pig|Majin Buu|Amy Rose|Birdo|Energizer Bunny|The Pink Panther|Piglet|Barbie|Slowpoke|Princess Bubblegum|Mew|Miss Piggy|Pig|Flamingo|Cotton candy",
+K:"Kirby|Patrick Star|Princess Peach|Jigglypuff|Courage|Peppa Pig|Majin Buu|Amy Rose|Birdo|Energizer Bunny|The Pink Panther|Piglet|Barbie|Slowpoke|Princess Bubblegum|Mew|Miss Piggy|Pig|Flamingo|Cotton candy|Briar|Turbo Granny|Power|Rebecca|Atom Eve|Bing Bong|Bonnie|Chica|Lotso|Grimace|Smolder",
 T:"Pikachu|Yoshi|Donkey|Simba|Mufasa|Nala|Scooby-Doo|Garfield|Odie|Snoopy|Bugs Bunny|Tom|Jerry|Mickey Mouse|Tails|Spyro|Charizard|Charmander|Bowser|Diddy Kong|Ahri|Teemo|Yuumi|Wukong|Godzilla|Stuart Little|Remy|The Cheshire Cat|Tony the Tiger|Chester Cheetah|Perry the Platypus|Nightcrawler|Sun Wukong|Karlach|Mew|Mewtwo|Puss in Boots|Winnie-the-Pooh|Tigger|Eeyore|Sly Cooper|Rocket Raccoon|Toothless|Scrat|Rafiki|Abu|Ariel|Nick Wilde|Judy Hopps|Cell|Lion|Tiger|Elephant|Giraffe|Zebra|Kangaroo|Raccoon|Skunk|Beaver|Pig|Cow|Horse|Golden retriever|Chihuahua|Pug|T. rex|Alligator|Rattlesnake|Komodo dragon|A mermaid|The Pink Panther|Sylvester|Pluto",
-M:"Mario|Luigi|Wario|Waluigi|Dr. Eggman|Gandalf|Albus Dumbledore|Rubeus Hagrid|Santa Claus|Merlin|Zeus|Poseidon|Kratos|Iron Man|Braum|Draven|Gragas|Graves|Captain Hook|Jack Sparrow|Colonel Sanders|Heihachi Mishima|Ned Flanders|Ron Swanson|Captain Price|Joel Miller|Zangief|Geralt of Rivia|The Dude|Shaggy Rogers|Walter White|King Arthur|Solid Snake|Doctor Strange|Yosemite Sam|Gimli|Aragorn|Uncle Iroh|Ron Burgundy|Borat|The Ice King|Paul Bunyan|Uncle Sam|Cap'n Crunch|The Pringles guy|Mr. Potato Head|Abraham Lincoln|Theodore Roosevelt|Albert Einstein|Charlie Chaplin|Blackbeard|William Shakespeare|Mark Twain|Edgar Allan Poe|Leonardo da Vinci|Charles Darwin|Goat|Garden gnome|Master Roshi|Whitebeard|Dr. House|Rick Grimes|Negan|Robin Hood",
-L:"Harry Potter|Albus Dumbledore|Peter Griffin|Milhouse|Waldo|Mr. Peanut|Dexter|Walter White|Dwight Schrute|Bayonetta|Vash the Stampede|Hank Hill|Steve Urkel|Chuckie Finster|Neo|Trinity|The Terminator|Gordon Freeman|Colonel Sanders|Edna Mode|Carl Fredricksen|Johnny Bravo|Johnny Cage|Velma Dinkley|Ned Flanders|Austin Powers|Master Roshi|Doflamingo|Vayne|Cyclops|Benjamin Franklin|Theodore Roosevelt",
+M:"Mario|Luigi|Wario|Waluigi|Dr. Eggman|Gandalf|Albus Dumbledore|Rubeus Hagrid|Santa Claus|Merlin|Zeus|Poseidon|Kratos|Iron Man|Braum|Draven|Gragas|Graves|Captain Hook|Jack Sparrow|Colonel Sanders|Heihachi Mishima|Ned Flanders|Ron Swanson|Captain Price|Joel Miller|Zangief|Geralt of Rivia|The Dude|Shaggy Rogers|Walter White|King Arthur|Solid Snake|Doctor Strange|Yosemite Sam|Gimli|Aragorn|Uncle Iroh|Ron Burgundy|Borat|The Ice King|Paul Bunyan|Uncle Sam|Cap'n Crunch|The Pringles guy|Mr. Potato Head|Abraham Lincoln|Theodore Roosevelt|Albert Einstein|Charlie Chaplin|Blackbeard|William Shakespeare|Mark Twain|Edgar Allan Poe|Leonardo da Vinci|Charles Darwin|Goat|Garden gnome|Master Roshi|Whitebeard|Dr. House|Rick Grimes|Negan|Robin Hood|Senshi|Bob Belcher|Ted Lasso|Dutch van der Linde|Crazy Dave|Gale|Bob Ross|Mr. Boss",
+L:"Harry Potter|Albus Dumbledore|Peter Griffin|Milhouse|Waldo|Mr. Peanut|Dexter|Walter White|Dwight Schrute|Bayonetta|Vash the Stampede|Hank Hill|Steve Urkel|Chuckie Finster|Neo|Trinity|The Terminator|Gordon Freeman|Colonel Sanders|Edna Mode|Carl Fredricksen|Johnny Bravo|Johnny Cage|Velma Dinkley|Ned Flanders|Austin Powers|Master Roshi|Doflamingo|Vayne|Cyclops|Benjamin Franklin|Theodore Roosevelt|Okarun|Tina Belcher|Killjoy|Viper|Mike Ehrmantraut|Gustavo Fring|Johnny Silverhand|9S",
 D:"Donald Duck|Winnie-the-Pooh|Porky Pig|Sonic the Hedgehog|Bugs Bunny|Scooby-Doo|Garfield|Yogi Bear|Tom|Jerry|Donkey|Daffy Duck|Goomba|Kermit the Frog|Cookie Monster|Elmo|Donkey Kong|Yoshi|Spyro|Pikachu|Tony the Tiger|Chester Cheetah|Perry the Platypus|Snoopy|Brian Griffin|Bluey|Puss in Boots|Tigger|Eeyore|Simba|Sulley|Paddington|Toothless|Abu|The Cat in the Hat|Tails|Godzilla|King Kong|Chewbacca",
 E:"Stuart Little|Jerry|Captain Olimar|Ant-Man|Tinker Bell|Remy|Clippy|Plankton|The Knight|Nemo|Dory|Snap|The Green M&M|Pillsbury Doughboy|Sackboy|Navi|Mushu|The Geico Gecko|Gary the Snail|Sebastian|The Gingerbread Man|Hamster|Goldfish|Butterfly|Mosquito|Honeybee|Snail|Spatula|Toothbrush|Light bulb|TV remote|Spork|Can opener|Rubber duck|Donut|Cupcake|Lollipop|Strawberry|Cherry|Marshmallow|Lemon|Taco|Bagel|Tarantula",
-H:"Godzilla|King Kong|Galactus|Moby Dick|The Iron Giant|Smaug|The Colossal Titan|Cthulhu|The Kraken|Aurelion Sol|Deathwing|Ragnaros|Paul Bunyan|The Stay Puft Marshmallow Man|Blue whale|The Eiffel Tower|The Statue of Liberty|The Pyramids of Giza|The Great Sphinx|Mount Everest|Mount Rushmore|The Colosseum|The Empire State Building|The Moon|Mars|Christ the Redeemer|Big Ben",
-Q:"Ahri|Jinx|Lux|Vi|Caitlyn|Katarina|Miss Fortune|Annie|Akali|Ashe|Zoe|Lulu|Leona|Morgana|Kayle|Vayne|Sona|Hermione Granger|Princess Leia|Elsa|Anna|Moana|Mulan|Ariel|Belle|Snow White|Cinderella|Rapunzel|Princess Jasmine|Princess Fiona|Ursula|Maleficent|Mary Poppins|Katniss Everdeen|Trinity|Barbie|Dorothy Gale|Wonder Woman|Harley Quinn|Catwoman|Black Widow|Storm|Poison Ivy|The Scarlet Witch|Lara Croft|Samus Aran|Princess Peach|Princess Zelda|Tifa Lockhart|Aerith Gainsborough|Chun-Li|Ciri|Jaina Proudmoore|Sylvanas Windrunner|Tracer|D.Va|Mercy|Ellie|Bulma|Nami|Nico Robin|Sailor Moon|Mikasa Ackerman|Sakura Haruno|Marge Simpson|Lisa Simpson|Lois Griffin|Velma Dinkley|Daphne Blake|Katara|Azula|Toph Beifong|Eleven|Daenerys Targaryen|Wednesday Addams|Medusa|Cleopatra|Joan of Arc|Marie Curie|Amelia Earhart|Marilyn Monroe|Edna Mode|Elastigirl|Miss Piggy|Minnie Mouse|Kim Possible|Dora the Explorer",
+H:"Godzilla|King Kong|Galactus|Moby Dick|The Iron Giant|Smaug|The Colossal Titan|Cthulhu|The Kraken|Aurelion Sol|Deathwing|Ragnaros|Paul Bunyan|The Stay Puft Marshmallow Man|Blue whale|The Eiffel Tower|The Statue of Liberty|The Pyramids of Giza|The Great Sphinx|Mount Everest|Mount Rushmore|The Colosseum|The Empire State Building|The Moon|Mars|Christ the Redeemer|Big Ben|Starscourge Radahn|Blaidd|Ender Dragon|The Warden",
+Q:"Ahri|Jinx|Lux|Vi|Caitlyn|Katarina|Miss Fortune|Annie|Akali|Ashe|Zoe|Lulu|Leona|Morgana|Kayle|Vayne|Sona|Hermione Granger|Princess Leia|Elsa|Anna|Moana|Mulan|Ariel|Belle|Snow White|Cinderella|Rapunzel|Princess Jasmine|Princess Fiona|Ursula|Maleficent|Mary Poppins|Katniss Everdeen|Trinity|Barbie|Dorothy Gale|Wonder Woman|Harley Quinn|Catwoman|Black Widow|Storm|Poison Ivy|The Scarlet Witch|Lara Croft|Samus Aran|Princess Peach|Princess Zelda|Tifa Lockhart|Aerith Gainsborough|Chun-Li|Ciri|Jaina Proudmoore|Sylvanas Windrunner|Tracer|D.Va|Mercy|Ellie|Bulma|Nami|Nico Robin|Sailor Moon|Mikasa Ackerman|Sakura Haruno|Marge Simpson|Lisa Simpson|Lois Griffin|Velma Dinkley|Daphne Blake|Katara|Azula|Toph Beifong|Eleven|Daenerys Targaryen|Wednesday Addams|Medusa|Cleopatra|Joan of Arc|Marie Curie|Amelia Earhart|Marilyn Monroe|Edna Mode|Elastigirl|Miss Piggy|Minnie Mouse|Kim Possible|Dora the Explorer|Briar|Aurora|Ambessa|Mel|Bel'Veth|Nilah|Renata Glasc|Vex|Momo Ayase|Turbo Granny|Maomao|Marcille|Power|Makima|Nobara Kugisaki|Lucy|Rebecca|Suletta Mercury|Furiosa|Yzma|Tigress|EVE|Joy|Sadness|Anxiety|Atom Eve|Tina Belcher|Louise Belcher|Leslie Knope|April Ludgate|Pam Beesly|Bingo|Alex|Lae'zel|Minthara|Juri Han|Mai Shiranui|Sage|Reyna|Viper|Killjoy|Chica|Melinoë|Ada Lovelace",
 S:"Robin|Luigi|Donkey|Chewbacca|Tails|Patrick Star|Samwise Gamgee|Ron Weasley|Barney Rubble|Jesse Pinkman|Morty Smith|Diddy Kong|Clank|Daxter|Dory|Krillin|Timon|Pumbaa|Olaf|Abu|Groot|Jake the Dog|Mater|Kazooie|Mushu|Dwight Schrute|Alfred Pennyworth|Sebastian|Sokka|Piglet|Goofy|Harley Quinn",
 P:"Jinbe|Big Mom|Crocodile|Bartholomew Kuma|Sabo|Bartolomeo|Bon Clay|Arlong|Captain Kuro|Eustass Kid|Charlotte Katakuri|Perona|Gecko Moria|Marco the Phoenix|Silvers Rayleigh|Caesar Clown|Bepo|Don Krieg|Alvida|King the Wildfire|Gol D. Roger|Jack Sparrow|Captain Hook|Monkey D. Luffy|Roronoa Zoro|Nami|Sanji|Tony Tony Chopper|Usopp|Franky|Brook|Nico Robin|Shanks|Whitebeard|Buggy|Gangplank|Foxy the Pirate|Blackbeard|Trafalgar Law|Boa Hancock|Kaido|Portgas D. Ace",
 U:"Karthus|Thresh|Mordekaiser|Hecarim|Sion|Amumu|Sans|Papyrus|Jack Skellington|The Lich King|Sylvanas Windrunner|Slimer|Boo|King Boo|Dry Bones|Dracula|Brook|Ghost Rider|Edward Cullen|Marceline|Frankenstein's monster|Jason Voorhees|Freddy Krueger|Gengar|Skeletor|The Headless Horseman|Nemesis|Beetlejuice",
@@ -1529,7 +1667,7 @@ C:"Toaster|Microwave|Blender|Refrigerator|Dishwasher|Oven|Coffee maker|Air fryer
 A:"Toaster|Microwave|Blender|Refrigerator|Dishwasher|Coffee maker|Air fryer|Waffle iron|Crock-Pot|Popcorn machine|Washing machine|Vacuum cleaner|Hair dryer|Lava lamp|Television|Alarm clock",
 J:"Apple|Banana|Orange|Strawberry|Watermelon|Pineapple|Grapes|Blueberries|Lemon|Cherry|Coconut|Avocado|Tomato|Carrot|Broccoli|Corn on the cob|Potato|Onion|Jalapeño|Pickle|Pumpkin",
 Z:"Donut|Birthday cake|Cupcake|Chocolate chip cookie|Brownie|Apple pie|Ice cream cone|Popsicle|Cotton candy|Gummy bears|Lollipop|Candy corn|Marshmallow|Milkshake|Pancakes|Waffle",
-O:"SpongeBob SquarePants|Patrick Star|Squidward Tentacles|Mr. Krabs|Plankton|Gary the Snail|Nemo|Dory|Ariel|Ursula|Sebastian|Aquaman|Moby Dick|The Kraken|Poseidon|The Shark from Jaws|Blue whale|Dolphin|Great white shark|Octopus|Jellyfish|Lobster|Crab|Sea turtle|Pufferfish|Fizz"};
+O:"SpongeBob SquarePants|Patrick Star|Squidward Tentacles|Mr. Krabs|Plankton|Gary the Snail|Nemo|Dory|Ariel|Ursula|Sebastian|Aquaman|Moby Dick|The Kraken|Poseidon|The Shark from Jaws|Blue whale|Dolphin|Great white shark|Octopus|Jellyfish|Lobster|Crab|Sea turtle|Pufferfish|Fizz|Fishstick"};
 {const by=new Map(C.map(c=>[c.n,c]));for(const k in TAGS)for(const n of TAGS[k].split('|')){const c=by.get(n);if(c)c.g+=k}}
 
 // Categories about one show or game. These use its lesser known characters too.

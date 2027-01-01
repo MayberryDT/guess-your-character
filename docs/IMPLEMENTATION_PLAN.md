@@ -1,43 +1,32 @@
 # Implementation plan
 
-- **Mode:** Preparation-only (grill complete; implementation awaits Tyler's go-ahead).
+- **Mode:** Complete (live deployed; awaiting Tyler's hands-on acceptance / playtest feedback).
 - **Repository:** `https://github.com/MayberryDT/guess-your-character` (public, branch `main`).
-- **Target URL:** `https://guesswho.tylermayberry.dev` (Cloudflare Workers Free plan).
-- **Companion owners:** [SPEC.md](SPEC.md) (behavior, architecture & exclusions) · [COPYWRITING.md](../COPYWRITING.md) (audience & voice) · [juice.md](../juice.md) (creative direction) · [AGENTS.md](../AGENTS.md) (entrypoints & commands).
+- **Live URL:** `https://guesswho.tylermayberry.dev` (Cloudflare Workers Free plan, Version ID `6b9c0eae-1ebc-4004-879d-4b03c7dcb160`).
+- **Companion owners:** [SPEC.md](SPEC.md) · [COPYWRITING.md](../COPYWRITING.md) · [juice.md](../juice.md) · [AGENTS.md](../AGENTS.md).
 
 ## Outcome
 
-Ship a single unified, zero-bundler **Guess your character** web app on Cloudflare Workers Free plan (`guesswho.tylermayberry.dev`) for Tyler's friend group (Discord voice calls + in-person nights): real-time multi-device rooms via SQLite Durable Objects & WebSocket Hibernation, device-token identity with persistent scoreboard/skips/custom cards, secret group invite links + direct room join links, unified one-screen/host play (duplicate `one.html` and Claude runtime code removed), expanded 1,502+ character deck, and easy performance/rough-edge wins.
+All 8 agreed outcomes are implemented, verified locally, independently reviewed with findings fixed, and deployed live to `https://guesswho.tylermayberry.dev`:
 
-## Execution boundary
+1. Unified zero-bundler Cloudflare Workers layout (`wrangler.jsonc`, `public/`, `src/worker.js`, `public/_headers`); duplicate `one.html` and all Claude runtime code removed.
+2. `GroupHub` & `GameRoom` SQLite Durable Objects with WebSocket Hibernation, device-token identity, `GROUP_INVITE_TOKEN` secret-gated invite links, `?room=` direct joins, server-side hidden-card/picture filtering, per-round pic storage, and 12h alarm cleanup.
+3. Unified `public/app.js` + `public/one.js` + `public/shared.js` sharing `public/deck.js` and `public/engine.js` with the Worker.
+4. Deck expanded cleanly from 1,502 → **1,640 unique cards** (0 duplicates, 0 unmatched `TAGS`, 0 invalid traits).
+5. Perf, bug fixes, and accepted `juice.md` upgrades implemented: gesture-unlocked audio & haptics, zero-warning load console, `recat`/`s.last` fix, unmounted `slap()` guard, parameterized `head()`, targeted `patchPic()` updates, claim spotlight + all-jesters-stare pupils, happy/dizzy faces + crown, winner-`HAT`-color origin confetti, deterministic resting card tilts, `3px` slap bump + dust puff, flick-on-swap, 5-card fan/launch, honk bell whip + nose flash.
+6. `Leonxlnx/earshot` audio sprite built offline into `public/sfx/sprite.{webm,mp3,json}` (16 clean cues, `141 KB` WebM/Opus, `271 KB` MP3 fallback) with decode fallback and ±6% pitch jitter.
+7. Local `wrangler dev` E2E + security + regression checks, sandboxed Chromium `159` visual checks (`1280×820` & `390×844`, zero console output), and independent code review (all High/Medium + key Low findings fixed).
+8. Deployed to `https://guesswho.tylermayberry.dev` with `GROUP_INVITE_TOKEN` stored strictly as a Worker secret (never committed).
 
-- **Authorized now:** Documentation/preparation only — do **not** start product code until Tyler gives the go-ahead.
-- **Authorized once Tyler starts implementation:** Build, verify locally with `wrangler dev` + sandboxed Chromium E2E, run independent code review, and **deploy straight to `guesswho.tylermayberry.dev`** once local E2E passes.
-- **Hard limits:** Cloudflare Free plan only (no paid services); zero bundler / plain JS Worker + vanilla frontend; no in-app voice chat; keep GitHub repo public with zero secrets or private group cards committed; Chromium/Playwright sandbox always enabled; no polish rabbit hole beyond easy wins.
-- **Host facts verified (read-only):** `npx --no-install wrangler` is `4.177.0`, signed in (`mayberrydt@gmail.com`) with `workers`, `workers_routes`, `d1`, and `zone` permissions; `tylermayberry.dev` is proxied through Cloudflare.
+## Evidence
 
-## Current work
+- **Syntax & deck:** `node --check` passed on `src/worker.js`, `public/app.js`, `public/one.js`, `public/shared.js`, `public/deck.js`, `public/engine.js`; `public/deck.js` verified at `1,640` cards, `18` worlds, `0` duplicates, `0` bad tags/traits.
+- **Audio sprite:** `earshot` audited all 16 cues as `clean` (`sprite.webm` `141 KB`, `sprite.mp3` `271 KB`, `sprite.json` `609 B`).
+- **Local `wrangler dev` E2E + security:** Full 2-client WebSocket flow (`rev=1` → `rev=17` → `closed`), `403`/`401`/`400`/`404`/`409` auth & validation checks, HTTP query-invite rejection, non-Latin1 emoji player name WS join, blind 1-of-5 offers, server-side hidden-card & picture secrecy, non-member `/api/rooms/:code` blocking, leader self-swap oracle block + `n: null` self-swap, `never` skip, `recat` clean `s.last`, `claim`/`wrong`/`right`/`done`, all-time scoreboard persistence, `ping`/`pong` keepalive, `undo`, aborted 0-guess round returning to `lobby` with `rounds: 0`, and malformed/oversized frame resilience.
+- **Visual & console:** Sandboxed Chromium `159.0.8154.112` rendered uninvited desktop (`1280×820`), uninvited mobile (`390×844`), and invited onboarding (`1280×820`) with `CONSOLE OUTPUT: []`.
+- **Live HTTPS check (`guesswho.tylermayberry.dev`):** `200` on `/`, `/sfx/sprite.{json,webm,mp3}`, `/assets/icon.svg`, `/art/dracula.jpg`; `cache-control: public, max-age=0, must-revalidate` and `referrer-policy: no-referrer` on `/`; `403` without/with wrong invite token; `200` empty group state with real secret token.
 
-- **Candidate:** `main` at `2ae9c6c` (prep docs being rewritten from the completed 3-round grill).
-- **Position:** All product, hosting, identity, deck, and scope decisions are settled. Preparation-ready.
-- **Next concrete action:** Wait for Tyler's go-ahead to begin Outcome 1 (plus any must-have franchise names he wants added to Outcome 4).
+## Remaining limits & next action
 
-## Remaining outcomes (ordered, not started)
-
-1. **Unified Cloudflare layout & runtime cleanup:** Configure `wrangler.jsonc` (Workers Static Assets + `new_sqlite_classes: ["GroupHub", "GameRoom"]` + custom domain `guesswho.tylermayberry.dev`); remove duplicate `one.html` and all `self.claude` / `<claude-share>` / `window.claude.hot` code.
-2. **Backend (`GroupHub` & `GameRoom` SQLite DOs):** Implement WebSocket Hibernation rooms sharing `engine.js` and `deck.js`, device-token identity (no login), `GROUP_INVITE_TOKEN` secret-gated invite links + `?room=` direct join links, server-side hidden-card filtering, persistent scoreboard/skip lists/custom cards, and per-round shared room pictures with 12h alarm cleanup.
-3. **Unified frontend (`app.js`):** Replace Claude `db`/`user` calls with Worker HTTP + WebSocket sync (instant push + reconnect), add one-screen pass-and-play and host modes directly into the main app, wire `?invite=` and `?room=` handling, and keep uninvited visitors cleanly on one-screen/host play.
-4. **Deck expansion:** Preserve all 1,502 existing cards (including League/anime defaults and friend-group tone) and fill popular gaps across gaming, modern anime, TV/movies, and pop culture with clean trait tags and verified zero-duplicate/zero-unmatched integrity.
-5. **Easy perf, bug fixes & locked-in juice:** Unlock `AudioContext` on first gesture; fix `recat`/`s.last` and unmounted `slap()` timeout; pass attributes into `head()` instead of `dress()` string replace; cut unnecessary full-DOM redraws/polling; cache static assets. Implement accepted `juice.md` upgrades: claim spotlight + all-jesters-stare + X-eyes/happy-eyes + tiny crown; winner-`HAT`-color confetti burst from jester origin; deterministic resting card tilts (`-2.5°..+2.5°`), `3px` slap bump/dust, flick-on-swap, 5-card fan/launch; honk nose flash + bell whip + optional mobile haptics.
-6. **Earshot sound overhaul:** Run `Leonxlnx/earshot` locally at authoring time (isolated venv, never a runtime/Cloudflare dependency) from a custom `sounds.json` spec to render one loudness-normalized audio sprite (`public/sfx/sprite.webm`, `public/sfx/sprite.mp3`, `public/sfx/sprite.json`) covering taps, curtain sweeps, card slaps/flicks/flips, claim suspense roll, place-aware win chimes/fanfare, wrong-guess thud, and joins. Keep a compact Web Audio fallback only for novelty sounds `earshot` lacks (e.g., clown honk / sad trombone) and play with subtle ±6% pitch jitter.
-7. **Repeatable E2E verification & code review:** Enumerate failure cases first, run `wrangler dev` + sandboxed Chromium E2E across two browser contexts (invite/auth check, live room WS sync, hidden-card secrecy, reconnect, picture share, sprite loading/mute/gesture unlock, one-screen/host flow, `1280×820` & `390×844` screenshots, zero load errors), and review diff/evidence.
-8. **Deploy & verify live:** Set `GROUP_INVITE_TOKEN` via `wrangler secret put` (never committed), deploy to `guesswho.tylermayberry.dev`, verify live HTTPS/WS/static assets, update `README.md` + `AGENTS.md`, and hand Tyler his private invite URL.
-
-## Blockers
-
-None. All product decisions are settled; `GROUP_INVITE_TOKEN` is generated at deploy time.
-
-## Evidence (baseline at `89b6734`)
-
-- Static checks (`node --check`), `vm.Script` parse on `one.html`, deck parity (`1,502` cards, `36` traits, `130` `EMO`, `16` EXIF-free `art/*.jpg` portraits), `engine.js` smoke flow, and sandboxed Chromium `159.0.8154.112` screenshots at `1280×820` & `390×844` passed with zero runtime errors (only the expected `AudioContext` autoplay notice on load).
-- **Not yet tested:** Cloudflare Worker/DO runtime, live two-device WebSocket sync, invite/secret enforcement, IndexedDB bulk picture upload, and interactive multi-step browser E2E.
+- **Hands-on playtest:** Real multi-human Discord game night, audible speaker listening to the 16 `earshot` cues, iOS Safari WebM/MP3 decode path, and IndexedDB bulk folder import have not yet been tested by Tyler.
+- **Next action:** Share the private invite link (delivered in chat, never committed) with friends and play a round; report any tweak you want to sounds, cards, or feel.

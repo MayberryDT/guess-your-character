@@ -17,14 +17,14 @@ The game should feel like a **bright, cheeky tabletop theater show** built for a
 
 | Direction | Read / applies when | Scope | State |
 | --- | --- | --- | --- |
-| Jester-show stage & mascot | Layout, curtains, cards, colors | `style.css`, `app.js`, `assets/icon.svg` | Accepted (Tyler confirmed keeping style; icon visual awaiting final glance) |
-| Playful card physics & reveals | Round transitions, claims, swaps, wins | `curtain`, `slap`, `flip`, `stamp`, `party`, `antics` | Accepted (fix unmounted `slap()` timeout during implementation) |
-| Claim spotlight & reactive faces | `"I guessed mine!"`, `Yes`, `Nope`, win states | All-jesters-stare pupils, spotlight cone, `#rays` slow, X-eyes/droopy bells, happy squint eyes + tiny crown | Accepted (locked in; implement in Outcome 5) |
-| Paper physics, tilts & origin confetti | Card slap, swap, 5-pick fan, win burst | Resting tilts (`-2.5°..+2.5°`), `3px` bump + dust puff, flick-on-swap, 5-card fan/launch, winner-`HAT`-color confetti burst | Accepted (locked in; implement in Outcome 5) |
-| Honk fidget toy & mobile haptics | Idle jester tapping while muted in Discord | Nose flash, squash/stretch, bell whip, optional `navigator.vibrate` | Accepted (locked in; implement in Outcome 5) |
-| Earshot sound overhaul (audio sprite) | All game SFX (curtain, cards, claims, wins, fails) | Author-time `earshot make --spec` → `public/sfx/sprite.{webm,mp3}` + `sprite.json`; gesture-unlocked `AudioContext` + ±6% pitch jitter | Accepted direction (locked in; Outcome 6; keep Web Audio fallback only for sounds earshot lacks, e.g. clown honk/sad trombone) |
-| Emoji & public-domain portraits | Card readability & character charm | `deck.js` `EMO` (130), `art/` (16 portraits) | Applied (in-round rendering check pending E2E pass) |
-| Snappy DOM/network feel | Fast updates during live Discord rounds | WebSocket push + reduced full-DOM redraws | Accepted (in plan Outcomes 2 & 5) |
+| Jester-show stage & mascot | Layout, curtains, cards, colors | `public/style.css`, `public/app.js`, `public/assets/icon.svg` | Accepted & applied (desktop `1280×820` & mobile `390×844` verified live-equivalent) |
+| Playful card physics & reveals | Round transitions, claims, swaps, wins | `curtain`, `slap`, `flip`, `stamp`, `party`, `antics` | Accepted & applied (unmounted `slap()` guarded) |
+| Claim spotlight & reactive faces | `"I guessed mine!"`, `Yes`, `Nope`, win states | All-jesters-stare pupils, spotlight cone, `#rays` pause, X-eyes/droopy bells, happy squint eyes + tiny crown | Accepted & applied (awaiting hands-on playtest inspection) |
+| Paper physics, tilts & origin confetti | Card slap, swap, 5-pick fan, win burst | Resting tilts (`-2.5°..+2.5°`), `3px` bump + dust puff, flick-on-swap, 5-card fan/launch, winner-`HAT`-color confetti burst | Accepted & applied (awaiting hands-on playtest inspection) |
+| Honk fidget toy & mobile haptics | Idle jester tapping while muted in Discord | Nose flash, squash/stretch, bell whip, gesture-gated `navigator.vibrate` | Accepted & applied (zero load warnings verified) |
+| Earshot sound overhaul (audio sprite) | All game SFX (curtain, cards, claims, wins, fails) | `public/sfx/sprite.{webm,mp3,json}` (16 clean cues via `earshot`); gesture-unlocked `AudioContext`, MP3 decode fallback, ±6% pitch jitter | Accepted & applied (all 16 cues audited `clean`; audible ear check pending) |
+| Emoji & public-domain portraits | Card readability & character charm | `public/deck.js` `EMO` (130), `public/art/` (16 portraits) | Applied |
+| Snappy DOM/network feel | Fast updates during live Discord rounds | WebSocket push + targeted `patchPic()` updates | Accepted & applied (E2E verified) |
 
 *Scope note:* Extra polish outside these accepted items (soundboards, timers, redesign prototypes, self-hosted fonts unless requested) stays **out of scope**.
 
@@ -33,5 +33,5 @@ The game should feel like a **bright, cheeky tabletop theater show** built for a
 - [COPYWRITING.md](COPYWRITING.md) — Discord/friend-group audience, playful host tone, and non-spoiler rules.
 - [docs/SPEC.md](docs/SPEC.md) — palette tokens, settled visual identity, audio sprite plan, and easy-win boundary.
 - [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) — ordered outcomes and execution authority.
-- [assets/icon.svg](assets/icon.svg) — canonical vector favicon/app icon matching the stage.
+- [public/assets/icon.svg](public/assets/icon.svg) — canonical vector favicon/app icon matching the stage.
 - [earshot](https://github.com/Leonxlnx/earshot) — MIT-licensed CPU-only SFX generator (922 designs, CC0/PD learned recordings) used offline to build `public/sfx/`.
