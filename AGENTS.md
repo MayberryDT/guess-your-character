@@ -28,5 +28,5 @@ Zero bundler or `package.json` install is required.
 - **Secrets & public repo:** `https://github.com/MayberryDT/guess-your-character` stays **public** on `main`. Never commit `GROUP_INVITE_TOKEN`, device tokens, private friend-group cards, `.dev.vars`, or `.wrangler/`.
 - **Audio:** `public/sfx/sprite.{webm,mp3,json}` is generated offline via [earshot](https://github.com/Leonxlnx/earshot) and served as immutable static assets. Do not add Python as a runtime dependency.
 - **Voice calls:** Players use Discord; do not build voice chat into the game.
-- **Favicon & art:** Keep `public/assets/icon.svg` aligned with the game (used by T3 Code via `faviconPath`). Keep public-domain Wikimedia attributions in `ART` inside `public/shared.js`.
+- **Favicon & art:** Keep `public/assets/icon.svg` aligned with the game (used by T3 Code via `faviconPath`). Every card's picture lives in `public/art/<card-slug>.webp` with its credit in `public/art/manifest.js`; rebuild via `tools/art/resolve.mjs` then `tools/art/build.mjs`, and review with `tools/art/grid.mjs`. A picture must show that card's actual subject.
 - **Testing:** Verify observable behavior via E2E/browser flows; enumerate failure cases before writing code if isolation is needed. Never add unit tests after implementation or tautological tests.

@@ -4,7 +4,7 @@ import { lim, openSeats, themeKeys, themeText } from './engine.js';
 import {
   $, esc, mem, calm, isMuted, setMuted, unlockAudio,
   snd, move, shake, flashBad, stamp, boing, slap, flick, launch, flip, party, toast,
-  HAT, head, big, emo, cardHead, ART, pic, pics, picKey, keepPic, loadPics, shrink,
+  HAT, head, big, emo, cardHead, ART, pic, pics, picKey, artCredit, keepPic, loadPics, shrink,
   missingPics, bulkImport, clearBulkNote, findPicUrl,
   B, P, scene, dock, rib, sheet, tools, word2, rulesHtml, bulkSheet
 } from './shared.js';
@@ -477,7 +477,7 @@ const cardSheet = () => {
     return sheet(`<h2>This is you</h2><p>No peeking. If your friends say your card is a bad one, get a different one.</p><div class="row">${lead() && open ? B('swap:' + p.id, 'Swap my card', 't') : ''}${open ? B('giveup', 'Give up and show it') : ''}${B('hideme', 'Hide my jester')}${B('who:' + p.id, 'My name and score')}</div>`);
   }
   const c = R.cards[p.id], n = c.n;
-  return sheet(`<p>${nm(p.id)} is</p><h2>${esc(n)}</h2>${lead() && open && !R.claim ? B('got:' + p.id, nm(p.id) + ' guessed it!', 'go') : ''}${can ? `<h3>Not a good one for ${nm(p.id)}?</h3><div class="r2">${B('swap:' + p.id, 'Swap this card', 't')}${B('never:' + p.id, "They don't know it", 's')}</div>${p.m ? '' : `<p style="font-size:14px">"They don't know it" also stops ${nm(p.id)} getting it again.</p>`}` : ''}${c.s ? `<ul class="facts"><li>${esc('From ' + W[c.w][0] + ': ' + c.s)}</li>${[...c.g].map(k => `<li>${T[k][1]}</li>`).join('')}</ul>` : ''}<h3>${picOf(p.id) ? 'Change the picture' : 'Add a picture'}</h3><p>Find one, copy the image, then press Ctrl+V or Cmd+V here. Everyone who can see this card gets it.</p><div class="row"><a class="btn t" href="${findPicUrl(n)}" target="_blank" rel="noopener">Find a picture</a>${B('file', 'Choose a file')}</div><p id="picmsg" role="status"></p>${!pics[picKey(n)] && !roomPics[pk(p.id)] && Object.hasOwn(ART, picKey(n)) ? `<p style="font-size:14px">Art: ${esc(ART[picKey(n)])}. Public domain, via Wikimedia Commons.</p>` : ''}<div class="row">${lead() && open ? B('giveup:' + p.id, 'They give up') : ''}${B('who:' + p.id, 'Name and score')}</div>`);
+  return sheet(`<p>${nm(p.id)} is</p><h2>${esc(n)}</h2>${lead() && open && !R.claim ? B('got:' + p.id, nm(p.id) + ' guessed it!', 'go') : ''}${can ? `<h3>Not a good one for ${nm(p.id)}?</h3><div class="r2">${B('swap:' + p.id, 'Swap this card', 't')}${B('never:' + p.id, "They don't know it", 's')}</div>${p.m ? '' : `<p style="font-size:14px">"They don't know it" also stops ${nm(p.id)} getting it again.</p>`}` : ''}${c.s ? `<ul class="facts"><li>${esc('From ' + W[c.w][0] + ': ' + c.s)}</li>${[...c.g].map(k => `<li>${T[k][1]}</li>`).join('')}</ul>` : ''}<h3>${picOf(p.id) ? 'Change the picture' : 'Add a picture'}</h3><p>Find one, copy the image, then press Ctrl+V or Cmd+V here. Everyone who can see this card gets it.</p><div class="row"><a class="btn t" href="${findPicUrl(n)}" target="_blank" rel="noopener">Find a picture</a>${B('file', 'Choose a file')}</div><p id="picmsg" role="status"></p>${!pics[picKey(n)] && !roomPics[pk(p.id)] && artCredit(n) ? `<p style="font-size:14px">Picture: <a href="${esc(artCredit(n)[1])}" target="_blank" rel="noopener">${esc(artCredit(n)[0])}</a></p>` : ''}<div class="row">${lead() && open ? B('giveup:' + p.id, 'They give up') : ''}${B('who:' + p.id, 'Name and score')}</div>`);
 };
 const infoSheet = () => {
   const n = target()?.n || '';

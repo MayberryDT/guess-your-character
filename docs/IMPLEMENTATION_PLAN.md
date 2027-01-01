@@ -17,6 +17,7 @@ All 8 agreed outcomes are implemented, verified locally, independently reviewed 
 6. `Leonxlnx/earshot` audio sprite built offline into `public/sfx/sprite.{webm,mp3,json}` (16 clean cues, `141 KB` WebM/Opus, `271 KB` MP3 fallback) with decode fallback and ±6% pitch jitter.
 7. Local `wrangler dev` E2E + security + regression checks, sandboxed Chromium `159` visual checks (`1280×820` & `390×844`, zero console output), and independent code review (all High/Medium + key Low findings fixed).
 8. Deployed to `https://guesswho.tylermayberry.dev` with `GROUP_INVITE_TOKEN` stored strictly as a Worker secret (never committed).
+9. **Card pictures for all 1,640 cards.** `tools/art/resolve.mjs` resolves every card to a source picture (Riot Data Dragon champion art, PokeAPI official artwork, Wikipedia / Wikimedia Commons, or the franchise's own wiki), `tools/art/build.mjs` downloads and converts to `public/art/*.webp` (420 px max side, ~19 KB average, 35 MB total) plus `public/art/manifest.js` credits, and `public/shared.js` `pic()` / `artCredit()` serve them with a `Picture: <source>` link in the card info sheet. Resolution, conversion, and a card's rendered picture are verified; Tyler reviewed the full grid in `tools/art/grid.mjs` and accepted the set. Obscure or ambiguous cards still resolve through the franchise wiki fallback chain, and any wrong picture is a defect to fix in `tools/art/fixed.json`.
 
 ## Evidence
 

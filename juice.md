@@ -23,7 +23,7 @@ The game should feel like a **bright, cheeky tabletop theater show** built for a
 | Paper physics, tilts & origin confetti | Card slap, swap, 5-pick fan, win burst | Resting tilts (`-2.5°..+2.5°`), `3px` bump + dust puff, flick-on-swap, 5-card fan/launch, winner-`HAT`-color confetti burst | Accepted & applied (awaiting hands-on playtest inspection) |
 | Honk fidget toy & mobile haptics | Idle jester tapping while muted in Discord | Nose flash, squash/stretch, bell whip, gesture-gated `navigator.vibrate` | Accepted & applied (zero load warnings verified) |
 | Earshot sound overhaul (audio sprite) | All game SFX (curtain, cards, claims, wins, fails) | `public/sfx/sprite.{webm,mp3,json}` (16 clean cues via `earshot`); gesture-unlocked `AudioContext`, MP3 decode fallback, ±6% pitch jitter | Accepted & applied (all 16 cues audited `clean`; audible ear check pending) |
-| Emoji & public-domain portraits | Card readability & character charm | `public/deck.js` `EMO` (130), `public/art/` (16 portraits) | Applied |
+| Real card pictures | Card readability & character charm | `public/art/` (1,640 WebP pictures, ~19 KB each) + `manifest.js` credits; `public/deck.js` `EMO` (130) as the fallback for anything a picture can't show | Accepted & applied (all cards pictured; a wrong subject is a defect, an emoji is acceptable) |
 | Snappy DOM/network feel | Fast updates during live Discord rounds | WebSocket push + targeted `patchPic()` updates | Accepted & applied (E2E verified) |
 
 *Scope note:* Extra polish outside these accepted items (soundboards, timers, redesign prototypes, self-hosted fonts unless requested) stays **out of scope**.

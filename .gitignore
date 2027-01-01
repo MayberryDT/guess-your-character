@@ -6,3 +6,9 @@ node_modules/
 .dev.vars
 .wrangler/
 
+
+# Card art working files (re-downloadable by tools/art/build.mjs)
+tools/art/raw/
+tools/art/sheets/
+tools/art/grid.html
+tools/art/e2e-report.json

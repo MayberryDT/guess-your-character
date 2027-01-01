@@ -26,7 +26,8 @@ Open `http://localhost:8787` for one-screen mode, or `http://localhost:8787/?inv
 
 - **1,640 built-in cards** across 17 categories (League of Legends, anime and manga, movies, TV and cartoons, Nintendo games, comics, mascots and legends, action/adventure games, RPGs, fighting games, shooters, indie/horror games, food and drink, around the house, animals, famous people from history, and places/landmarks), plus a private group slot for custom cards.
 - **36 shared-trait filters**, **16 franchise sets**, and **130 emoji portraits** in [public/deck.js](public/deck.js).
-- **16 bundled public-domain portraits** in `public/art/` (via Wikimedia Commons), with artist attributions in `ART` inside [public/shared.js](public/shared.js).
+- **A picture for all 1,640 cards** in `public/art/` (35 MB of WebP, ~19 KB each): Riot's official champion art for League, official Pokémon artwork, and Wikipedia / Wikimedia Commons / the matching franchise wiki for everything else. `public/art/manifest.js` maps each card to its picture and the source page shown in the card's info sheet.
+- **Rebuild the art** with `node tools/art/resolve.mjs` (resolves every card to a source picture) then `node tools/art/build.mjs` (downloads, converts to WebP, writes the manifest). `tools/art/grid.mjs` builds a one-page visual grid of everything for review.
 - **Custom pictures:** paste, drop, choose one file, or bulk-import a folder named after characters (e.g. `Jinx.png`, `Goku.jpg`). Stored locally in IndexedDB; compressed copies share per round and clear automatically on round/lobby reset.
 - **Sound sprite:** 16 loudness-normalized SFX cues generated offline with [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) into `public/sfx/sprite.{webm,mp3,json}` (`141 KB` WebM/Opus, `271 KB` MP3 fallback), decoded via Web Audio API with first-gesture unlock and subtle pitch jitter.
 

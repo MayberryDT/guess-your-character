@@ -1,5 +1,6 @@
 // Shared UI, mascot, picture store, animation, and earshot audio sprite engine.
 import { C, EMO, match } from './deck.js';
+import { ART } from './art/manifest.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 export const $ = q => document.querySelector(q);
@@ -339,30 +340,15 @@ export const cardHead = (p, name, src, imgUrl, opts = {}) => {
   return head(p, `${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(name)}">` : e ? `<span class="emo" aria-hidden="true">${e}</span>` : ''}${big(name)}${src ? `<span class="small">${esc(src)}</span>` : ''}`, { ...opts, cls });
 };
 
-// ---- Pictures (16 public-domain bundled portraits + local IndexedDB store)
-export const ART = {
-  'dracula': 'Holloway, 1919 book cover',
-  "frankenstein's monster": 'Theodor von Holst, 1831 (detail)',
-  'medusa': 'Caravaggio, about 1598',
-  'zeus': 'Jean-Auguste-Dominique Ingres, 1811 (detail)',
-  'robin hood': 'Unknown artist, about 1475',
-  'king arthur': 'Charles Ernest Butler, 1903',
-  'merlin': 'Howard Pyle, 1903',
-  'cinderella': 'Carl Offterdinger, 1800s',
-  'humpty dumpty': 'John Tenniel, 1871 (detail)',
-  'peter pan': 'F. D. Bedford, 1911 (detail)',
-  'captain hook': 'F. D. Bedford, 1911',
-  'pinocchio': 'Enrico Mazzanti, 1883',
-  'the cheshire cat': 'John Tenniel, 1865 (detail)',
-  'the mad hatter': 'John Tenniel, 1865',
-  'santa claus': 'Thomas Nast, 1881',
-  'sun wukong': 'Tsukioka Yoshitoshi, 1889'
-};
+// ---- Pictures (bundled card art from tools/art + local IndexedDB store)
 export const picKey = n => n.trim().toLowerCase();
+export const slug = n => picKey(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const pics = Object.create(null);
+// [credit line, source page] for the bundled picture of a card, or undefined.
+export const artCredit = n => ART[picKey(n)];
 export const pic = n => {
   const k = picKey(n);
-  return pics[k] || (Object.hasOwn(ART, k) ? 'art/' + k.replace(/[^a-z]+/g, '-') + '.jpg' : '');
+  return pics[k] || (Object.hasOwn(ART, k) ? 'art/' + slug(n) + '.webp' : '');
 };
 
 const store = new Promise((y, n) => {

@@ -1,7 +1,7 @@
 // Unified one-screen pass-and-play & host mode (replaces standalone duplicate one.html).
 import { C, T, W, from, OURS } from './deck.js';
 import {
-  $, esc, mem, HAT, head, big, emo, cardHead, pic, pics, picKey, keepPic, ART,
+  $, esc, mem, HAT, head, big, emo, cardHead, pic, pics, picKey, artCredit, keepPic, ART,
   snd, move, shake, stamp, boing, slap, flip, party,
   B, P, scene, dock, rib, sheet, tools, word2, findPicUrl, bulkSheet, clearBulkNote
 } from './shared.js';
@@ -112,7 +112,7 @@ const mini = (p, vis) => {
 };
 const cards = vis => (O.n > 2 ? `<div class="minis">${seats().map(p => mini(p, vis(p))).join('')}</div>` : `<div class="scene pair">${seats().map(p => (vis(p) ? faceHead(p) : backHead(p))).join('')}</div>`);
 const people = (max, lab) => `<div class="step">${B('less', 'Fewer', '', O.n < 3 ? 'disabled' : '')}<h3>${O.n} ${lab}</h3>${B('more', 'More', '', O.n >= max ? 'disabled' : '')}</div><div class="names">${seats().map(p => `<label>${DEF[p]}<input id="n${p}" maxlength="16" placeholder="${DEF[p]}" value="${esc(O.names[p])}"></label>`).join('')}</div>`;
-const infoSheet = (n, c) => sheet(`${c ? `<h2>${esc(c.n)}</h2>${c.s ? `<ul class="facts"><li>${esc('From ' + W[c.w][0] + ': ' + c.s)}</li>${[...c.g].map(k => `<li>${T[k][1]}</li>`).join('')}</ul>` : ''}` : ''}<h3>${n && pic(n) ? 'Change their picture' : 'Add their picture'}</h3><p>Find one, copy the image, then press Ctrl+V or Cmd+V here. On a phone, save it and choose a file.</p><div class="row">${n ? `<a class="btn t" href="${findPicUrl(n)}" target="_blank" rel="noopener">Find a picture</a>` : ''}${B('file', 'Choose a file')}${n && pics[picKey(n)] ? B('nopic', 'Remove', 'plain') : ''}</div><p id="picmsg" role="status"></p>${n && !pics[picKey(n)] && Object.hasOwn(ART, picKey(n)) ? `<p style="font-size:14px">Art: ${esc(ART[picKey(n)])}. Public domain, via Wikimedia Commons.</p>` : ''}`);
+const infoSheet = (n, c) => sheet(`${c ? `<h2>${esc(c.n)}</h2>${c.s ? `<ul class="facts"><li>${esc('From ' + W[c.w][0] + ': ' + c.s)}</li>${[...c.g].map(k => `<li>${T[k][1]}</li>`).join('')}</ul>` : ''}` : ''}<h3>${n && pic(n) ? 'Change their picture' : 'Add their picture'}</h3><p>Find one, copy the image, then press Ctrl+V or Cmd+V here. On a phone, save it and choose a file.</p><div class="row">${n ? `<a class="btn t" href="${findPicUrl(n)}" target="_blank" rel="noopener">Find a picture</a>` : ''}${B('file', 'Choose a file')}${n && pics[picKey(n)] ? B('nopic', 'Remove', 'plain') : ''}</div><p id="picmsg" role="status"></p>${n && !pics[picKey(n)] && artCredit(n) ? `<p style="font-size:14px">Picture: <a href="${esc(artCredit(n)[1])}" target="_blank" rel="noopener">${esc(artCredit(n)[0])}</a></p>` : ''}`);
 const choose = (o, lock = 'lock', txt = 'Slap it on their head') => oneRib() + scene(O.draft.trim() ? cardHead(o, O.draft, '', pic(O.draft)) : backHead(o)) + dock(`<h2>Who is ${nm(o)}?</h2><div class="q"><input id="pickin" maxlength="40" autocomplete="off" aria-label="Character" placeholder="Type any character" value="${esc(O.draft)}">${B('rand', 'Suggest', 't')}</div><div class="r2">${B('sheet:info', 'Add picture', 's')}${B(lock, txt, 'go')}</div>${tools(lock === 'hlock' ? B('hback', 'Back', 'plain') : B('quit', 'Leave', 'plain'))}`) + (O.sheet === 'info' ? infoSheet(O.draft.trim(), null) : '');
 
 export const oneTarget = () => (O.screen === 'hpick' || (O.pick && O.screen === 'see'))
