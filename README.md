@@ -38,3 +38,11 @@ Then visit `http://localhost:8000`.
 - `one.html` — self-contained single-file pass-and-play and host game (works offline and over `file://`).
 - `art/` — bundled public-domain character portraits.
 - `assets/icon.svg`, `assets/apple-touch-icon.png` — jester-hat-and-card app icon and favicon.
+
+## Project docs
+
+- [AGENTS.md](AGENTS.md) — project entrypoints, commands, and working rules.
+- [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) — current authority, locked-in polish items, and open decisions.
+- [docs/SPEC.md](docs/SPEC.md) — game journeys, failure/recovery behavior, and protected design constraints.
+- [COPYWRITING.md](COPYWRITING.md) — audience, meaning, and voice brief.
+- [juice.md](juice.md) — creative compass and scoped expressive directions.
