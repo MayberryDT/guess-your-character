@@ -4,7 +4,7 @@ import { lim, openSeats, themeKeys, themeText } from './engine.js';
 import {
   $, esc, mem, calm, isMuted, setMuted, unlockAudio,
   snd, move, shake, flashBad, stamp, boing, slap, flick, launch, flip, party, toast,
-  HAT, head, big, emo, cardHead, ART, pic, pics, picKey, artCredit, keepPic, loadPics, shrink,
+  HAT, head, big, emo, cardHead, pic, pics, picKey, artCredit, keepPic, loadPics, shrink,
   missingPics, bulkImport, clearBulkNote, findPicUrl,
   B, P, scene, dock, rib, sheet, tools, word2, rulesHtml, bulkSheet
 } from './shared.js';

@@ -345,7 +345,7 @@ export const picKey = n => n.trim().toLowerCase();
 export const slug = n => picKey(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const pics = Object.create(null);
 // [credit line, source page] for the bundled picture of a card, or undefined.
-export const artCredit = n => ART[picKey(n)];
+export const artCredit = n => { const k = picKey(n); return Object.hasOwn(ART, k) ? ART[k] : undefined; };
 export const pic = n => {
   const k = picKey(n);
   return pics[k] || (Object.hasOwn(ART, k) ? 'art/' + slug(n) + '.webp' : '');

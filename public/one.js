@@ -1,7 +1,7 @@
 // Unified one-screen pass-and-play & host mode (replaces standalone duplicate one.html).
 import { C, T, W, from, OURS } from './deck.js';
 import {
-  $, esc, mem, HAT, head, big, emo, cardHead, pic, pics, picKey, artCredit, keepPic, ART,
+  $, esc, mem, HAT, head, big, emo, cardHead, pic, pics, picKey, artCredit, keepPic,
   snd, move, shake, stamp, boing, slap, flip, party,
   B, P, scene, dock, rib, sheet, tools, word2, findPicUrl, bulkSheet, clearBulkNote
 } from './shared.js';
