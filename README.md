@@ -21,7 +21,7 @@ Then visit `http://localhost:8000`.
 
 - **Pass and play (one screen):** 2–8 players pass a device to see each other's cards or pick characters for each other, then take turns asking out loud.
 - **With a host:** one player picks a shared theme, assigns characters (and optional images), and runs the round.
-- **Live multi-device rooms (optional runtime):** `app.js` and `engine.js` also support synced rooms, category voting, five-card picks, shared custom cards, and an all-time scoreboard when running inside a host that exposes `self.claude.use('db')` and `self.claude.use('user')`. Outside that runtime, `index.html` launches straight into standalone one-screen play.
+- **Live multi-device rooms (in transition):** The current `89b6734` baseline still contains legacy `self.claude.use('db')` / `user` hooks, which are being replaced by a single zero-bundler Cloudflare Workers Free plan app (SQLite Durable Objects + WebSocket Hibernation) at `https://guesswho.tylermayberry.dev` with secret group invite links and direct room join links. See [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
 ## Deck and artwork
 

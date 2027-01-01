@@ -1,34 +1,33 @@
 # Juice compass
 
-Compact creative direction for **Guess your character** (distill mode). Fixed design and scope live in [docs/SPEC.md](docs/SPEC.md); work order and authority live in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md); audience and voice live in [COPYWRITING.md](COPYWRITING.md).
+Compact creative direction for **Guess your character**. Fixed design and architecture live in [docs/SPEC.md](docs/SPEC.md); work order and authority live in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md); audience and voice live in [COPYWRITING.md](COPYWRITING.md).
 
 ## Creative compass
 
-*Working synthesis grounded in the existing game UI, `COPYWRITING.md`, and Tyler's request for polish and a matching favicon.*
+*The jester-show visual direction is settled and accepted by Tyler — keep it cohesive, tighten rough edges and performance, and avoid a polish rabbit hole.*
 
-The game should feel like a **bright, cheeky tabletop theater show** — velvet curtains parting on a sunlit stage, paper cards slapped onto grinning jesters, chunky spring-loaded buttons, and short bursts of synthesized comedy when someone nails a guess or whiffs.
+The game should feel like a **bright, cheeky tabletop theater show** built for a friend group in Discord or around one phone: velvet curtains parting on a sunlit gold stage, cream cards slapped onto grinning jesters, chunky spring-loaded buttons, and crisp synthesized foley when someone nails a guess or whiffs.
 
-- **Restraint during active questioning:** When players are thinking and talking out loud, the stage stays clear, high-contrast, and legible from across a table or phone screen; ambient jester bobbing stays gentle and never obscures card text.
-- **Payoff on transitions and reveals:** Curtain wipes, card slaps/flips, confetti bursts, and stamps belong at round boundaries, claims, and victories — moments players actually celebrate together.
-- **Cohesive craft across surfaces:** The jester-hat-and-`?`-card icon (`assets/icon.svg`), bold plum outlines (`#2b1033`), sunburst gold (`#ffc928`), and rounded chunky typography tie the browser tab, T3 Code sidebar, README, and live stage into one toybox.
-- **Accessibility boundary:** Respect `prefers-reduced-motion: reduce` cleanly and keep hidden cards strictly hidden.
+- **Restraint during questioning:** Keep cards crisp, big, and legible while friends talk over Discord or across a table; subtle jester bobbing never fights readability.
+- **Punchy reveals, zero bloat:** Curtain wipes, card slaps/flips, confetti, and stamps belong on round transitions, claims, and wins — keep them snappy and clean (fix audio timing and unmounted timeouts, don't pile on extra gimmicks).
+- **One toybox across surfaces:** The jester-hat-and-`?`-card icon (`assets/icon.svg`), plum ink outlines (`#2b1033`), sunburst gold (`#ffc928`), and chunky rounded type match across the browser tab, T3 Code sidebar, README, and live stage.
+- **Accessibility & secrecy:** Honor `prefers-reduced-motion: reduce` cleanly and keep hidden cards strictly hidden.
 
 ## Relevant directions
 
 | Direction | Read / applies when | Scope | State |
 | --- | --- | --- | --- |
-| Theatrical stage framing & mascot | Layout, curtains, card framing, icon updates | `style.css`, `app.js`, `one.html`, `assets/icon.svg` | Applied (inspected at `1280x820` & `390x844`; favicon shown inline, owner feedback pending) |
-| Playful card physics & reveals | Transitions, claims, swaps, win/wrong feedback | `app.js` / `one.html` animations (`curtain`, `slap`, `flip`, `stamp`, `party`, `antics`) | Applied (existing code; live motion not yet interactively inspected) |
-| Emoji & public-domain portraits | Card readability & personality without user uploads | `deck.js` `EMO`, `art/` (16 portraits), `one.html` emoji rendering | Applied (deck parity verified; in-round rendering not yet visually checked) |
-| Gesture-unlocked opening foley | Audio polish & zero console noise on load | `app.js` / `one.html` `AudioContext` + `slap()` | Idea (locked into plan item 2; not implemented) |
-| Starter question spark | Helping stalled/first-time players mid-round | Surfacing `deck.js` `IDEAS` (30 questions) in Notes/lobby | Idea (locked into plan item 6; not implemented) |
-| Offline-consistent display type | Preserving `Lilita One` / `Nunito Sans` warmth offline | Self-hosted `.woff2` fonts (plan item 7) | Idea (not implemented) |
+| Jester-show stage & mascot | Layout, curtains, cards, colors | `style.css`, `app.js`, `assets/icon.svg` | Accepted (Tyler confirmed keeping style; icon visual awaiting final glance) |
+| Playful card physics & reveals | Round transitions, claims, swaps, wins | `curtain`, `slap`, `flip`, `stamp`, `party`, `antics` | Accepted direction; fix unmounted `slap()` timeout during implementation |
+| Emoji & public-domain portraits | Card readability & character charm | `deck.js` `EMO` (130), `art/` (16 portraits) | Applied (in-round rendering check pending E2E pass) |
+| Gesture-unlocked opening foley | Clean first-load sound & zero console warnings | `AudioContext` + `slap()` | Idea (in plan Outcome 5) |
+| Snappy DOM/network feel | Fast updates during live Discord rounds | WebSocket push + reduced full-DOM redraws | Idea (in plan Outcomes 2 & 5) |
 
-*Note on states:* “Applied” means present in commit `89b6734`; “Idea” means proposed and locked into the plan for Tyler's review — none are marked “Accepted” until Tyler confirms them.
+*Scope note:* Extra polish ideas outside the agreed easy wins (extra soundboards, timers, redesign prototypes) are **out of scope** per Tyler's grill direction.
 
 ## Source map
 
-- [COPYWRITING.md](COPYWRITING.md) — tone, plain game-show voice, and non-spoiler boundaries.
-- [docs/SPEC.md](docs/SPEC.md) — palette tokens, protected mascot/art constraints, and responsive bounds.
-- [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) — locked-in polish items and execution authority.
-- [assets/icon.svg](assets/icon.svg) — canonical vector favicon/app icon matching the stage palette.
+- [COPYWRITING.md](COPYWRITING.md) — Discord/friend-group audience, playful host tone, and non-spoiler rules.
+- [docs/SPEC.md](docs/SPEC.md) — palette tokens, settled visual identity, and performance/easy-win boundary.
+- [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) — ordered outcomes and execution authority.
+- [assets/icon.svg](assets/icon.svg) — canonical vector favicon/app icon matching the stage.
