@@ -68,12 +68,12 @@ body.claiming .stage .head.claimer{z-index:8;filter:drop-shadow(0 0 22px rgba(25
 .dock{flex:none;position:relative;background:var(--ink);color:#fff;padding:14px max(16px,calc(50% - 350px)) max(16px,env(safe-area-inset-bottom));display:grid;gap:12px;border-top:6px solid var(--gold);text-align:center}
 .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .r3 button{min-height:62px;font-size:23px;padding-inline:4px}.r4{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
-.q{display:flex;gap:10px}.q button{flex:none}
+.q{display:flex;gap:10px}.q input{flex:1}.q button{flex:none}
 .set{flex:1;min-height:0;overflow:auto;padding:12px max(40px,calc(50% - 320px)) 24px;display:grid;gap:18px;align-content:safe center;text-align:left}
 .set h2{font-size:34px;text-align:center}label{display:grid;gap:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:17px;min-height:46px}.chips .on,.r2 .on{background:var(--teal);color:#fff;opacity:1}
 .sheet{position:absolute;inset:auto 0 0;max-height:78%;z-index:12;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:18px max(20px,calc(50% - 320px)) 24px;display:grid;gap:14px;box-shadow:0 -8px 0 var(--ink);user-select:text;-webkit-user-select:text;text-align:left}
-.sheet .x{justify-self:end;background:var(--ink);color:#fff}.sheet .go{width:100%}.facts{margin:6px 0 0;padding-left:20px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sheet .x{justify-self:end;background:var(--ink);color:#fff}.sheet .go{width:100%}.sheet .q .go{width:auto;flex:none}.facts{margin:6px 0 0;padding-left:20px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .many{flex-wrap:wrap;justify-content:center;gap:5px}.many .mid{flex-basis:100%}.hud.many .pl{max-width:23%;font-size:14px;padding:2px 3px 2px 9px}.many .pl b{min-width:24px;height:24px;font-size:15px}
 .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.set p{background:var(--card);border-radius:12px;padding:8px 14px}.step{display:flex;align-items:center;justify-content:center;gap:16px}.lab{margin-bottom:8px;background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;width:max-content}
 .names .on{background:var(--teal);color:#fff}
