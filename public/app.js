@@ -12,25 +12,14 @@ import { oneInit, oneView, oneEnter, oneGo, oneInput, oneKey, oneTarget, oneShee
 
 const app = $('#app');
 
-// ---- URL invite & room handling (strip secret ?invite= from address bar once saved!)
+// ---- URL room join link (?room=ABCDE)
 const params = new URLSearchParams(location.search);
-const urlInvite = params.get('invite');
 const urlRoom = (params.get('room') || '').toUpperCase().replace(/[^A-Z2-9]/g, '');
-if (urlInvite && urlInvite.length >= 8) mem.set('gyc-invite', urlInvite);
-if (urlInvite || urlRoom) {
-  const clean = new URL(location.href);
-  clean.searchParams.delete('invite');
-  if (urlRoom.length === 5) clean.searchParams.set('room', urlRoom);
-  else clean.searchParams.delete('room');
-  history.replaceState(null, '', clean.pathname + clean.search + clean.hash);
-}
 
 const S = {
-  invite: mem.get('gyc-invite') || (urlInvite && urlInvite.length >= 8 ? urlInvite : ''),
   token: mem.get('gyc-device') || '',
   name: mem.get('gyc-name') || '',
   join: urlRoom.length === 5 ? urlRoom : '',
-  inviteDraft: '',
   code: '',
   err: '',
   sheet: '',
@@ -49,15 +38,15 @@ const S = {
   wsOk: true
 };
 
-// auth: 'out' (no invite / standalone), 'wait', 'needname', 'ready'
-let auth = S.invite ? 'wait' : 'out';
+// auth: 'wait', 'needname', 'ready', 'offline' (server unreachable)
+let auth = 'wait';
 let person = null, people = [], rooms = [], ours = [];
 let R = null, roomPics = {}, ws = null, reconnectTimer = 0, pingTimer = 0, retryMs = 800, lastEv = 0, wantRoom = '', pickingFive = false;
 let busy = false, pend = null;
 const offered = new Set();
 
 const api = async (path, opts = {}) => {
-  const headers = { 'x-invite-token': S.invite, ...(opts.headers || {}) };
+  const headers = { ...(opts.headers || {}) };
   if (S.token) headers['x-device-token'] = S.token;
   if (opts.body && !headers['content-type']) headers['content-type'] = 'application/json';
   const res = await fetch(path, { ...opts, headers });
@@ -88,19 +77,15 @@ const applyGroup = d => {
 };
 
 const connectGroup = async () => {
-  if (!S.invite) { auth = 'out'; return redraw(); }
   auth = 'wait';
   redraw();
-  const { ok, status, data } = await api('/api/group/hello', { method: 'POST', body: JSON.stringify({ deviceToken: S.token }) });
+  let ok = false, data = {};
+  try {
+    ({ ok, data } = await api('/api/group/hello', { method: 'POST', body: JSON.stringify({ deviceToken: S.token }) }));
+  } catch {}
   if (!ok) {
-    if (status === 403) {
-      S.invite = '';
-      mem.set('gyc-invite', '');
-      S.err = data.error || 'That invite link is not valid.';
-    } else {
-      S.err = data.error || 'Could not reach the game server.';
-    }
-    auth = 'out';
+    S.err = data.error || 'Could not reach the game server. You can still play on one screen.';
+    auth = 'offline';
     return redraw();
   }
   S.err = '';
@@ -113,12 +98,13 @@ const connectGroup = async () => {
 };
 
 const refreshGroup = async () => {
-  if (!S.invite) return;
-  const { ok, data } = await api('/api/group/hello', { method: 'POST', body: JSON.stringify({ deviceToken: S.token }) });
-  if (ok) {
-    applyGroup(data);
-    if (!R || S.sheet === 'board' || (S.sheet === 'settings' && S.ours === null)) redraw();
-  }
+  try {
+    const { ok, data } = await api('/api/group/hello', { method: 'POST', body: JSON.stringify({ deviceToken: S.token }) });
+    if (ok) {
+      applyGroup(data);
+      if (!R || S.sheet === 'board' || (S.sheet === 'settings' && S.ours === null)) redraw();
+    }
+  } catch {}
 };
 
 // ---- WebSocket live room
@@ -169,9 +155,9 @@ const enterRoom = async code => {
 };
 
 const openWs = code => {
-  if (!wantRoom || wantRoom !== code || !S.invite || !S.token) return;
+  if (!wantRoom || wantRoom !== code || !S.token) return;
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const qs = new URLSearchParams({ invite: S.invite, token: S.token });
+  const qs = new URLSearchParams({ token: S.token });
   const sock = new WebSocket(`${proto}//${location.host}/ws/room/${code}?${qs}`);
   ws = sock;
   sock.onopen = () => {
@@ -433,7 +419,6 @@ const all = () => (R && R.seats.length > 2 ? 'You all ' : 'You both ');
 const inviteUrl = (code = '') => {
   const u = new URL(location.origin + location.pathname);
   if (code) u.searchParams.set('room', code);
-  if (S.invite) u.searchParams.set('invite', S.invite);
   return u.toString();
 };
 const copyText = async (text, okMsg = 'Copied!') => {
@@ -491,7 +476,7 @@ const knowSheet = () => {
   const no = new Set(R.opts.no || []), f = S.filter.trim().toLowerCase();
   return sheet(`<h2>What does everyone know?</h2><p>Tap anything your group doesn't know and it won't be dealt.</p><input id="filter" autocomplete="off" aria-label="Find a show or game" placeholder="Find a show or game" value="${esc(S.filter)}"><div class="chips">${sources().filter(x => !f || x.toLowerCase().includes(f)).map(x => `<button data-a="src:${esc(x)}" aria-pressed="${!no.has(x)}" class="${no.has(x) ? '' : 'on'}">${esc(x)}</button>`).join('')}</div><div class="row">${B('sheet:settings', 'Back to settings')}</div>`);
 };
-const oursSheet = () => sheet(`<h2>Our own cards</h2><p>Inside jokes, friends, your own champions, anything. One per line. Add where it's from after a dash if you like.</p><textarea id="ours" rows="9" placeholder="Wizard - Siege of Champions&#10;Trey's dog">${esc(S.ours ?? ours.map(c => c.n + (c.s && c.s !== 'Our own cards' ? ' - ' + c.s : '')).join('\n'))}</textarea><p style="font-size:14px">Stored privately in your group database — never pushed to GitHub.</p>${B('saveours', 'Save our cards', 'go')}<div class="row">${B('sheet:settings', 'Back to settings')}</div>`);
+const oursSheet = () => sheet(`<h2>Our own cards</h2><p>Inside jokes, friends, your own champions, anything. One per line. Add where it's from after a dash if you like.</p><textarea id="ours" rows="9" placeholder="Wizard - Siege of Champions&#10;Trey's dog">${esc(S.ours ?? ours.map(c => c.n + (c.s && c.s !== 'Our own cards' ? ' - ' + c.s : '')).join('\n'))}</textarea><p style="font-size:14px">Saved in the game database — never pushed to GitHub.</p>${B('saveours', 'Save our cards', 'go')}<div class="row">${B('sheet:settings', 'Back to settings')}</div>`);
 const notesKey = () => 'gyc-notes-' + S.code + '-' + R.round;
 const notesSheet = () => sheet(`<h2>Your notes</h2><p>Only you can see these. They clear each round.</p><textarea id="notes" rows="7" placeholder="Human: yes&#10;From a movie: no&#10;Still not Jesus">${esc(mem.get(notesKey()) || '')}</textarea>`);
 const gotList = () => `<div class="names">${openNow().map(id => `<button id="b-mark-${id}" data-a="mark:${id}" style="background:${HAT[hue(id)]};color:#fff">${id === me() ? 'I got mine' : nm(id)}</button>`).join('')}</div>`;
@@ -515,18 +500,17 @@ const whoSheet = () => {
   const self = p.id === me(), a = people.find(x => x.id === p.id);
   return sheet(`<h2>${esc(p.name)}${self ? ' (you)' : ''}</h2><p>${p.score} ${p.score === 1 ? 'point' : 'points'} tonight${a?.rounds ? `, ${+a.pts || 0} all time` : ''}.${p.id === R.leader ? ' Runs the room.' : ''}${p.m ? ` ${nm(R.leader)} marks their guesses.` : ''}</p>${self || (lead() && p.m) ? `<label>Change name<input id="rename" maxlength="16" value="${esc(p.name)}"></label>${B('rename:' + p.id, 'Save name', 't')}` : ''}${lead() ? `<h3>Fix their score</h3><div class="row">${B('pts:-1', 'Take a point')}${B('pts:1', 'Give a point')}</div>` : ''}<div class="row">${lead() && !self ? (p.m ? '' : B('lead:' + p.id, 'Let them run the room', 't')) + B('drop:' + p.id, 'Remove from room') : ''}${self && !lead() ? B('lead:' + p.id, 'Run the room myself', 't') : ''}</div>`);
 };
-const inviteSheet = () => sheet(`<h2>Get your friends in</h2><p>Paste this link into Discord — it takes your friends straight into room <b>${esc(S.code)}</b> with your group's scoreboard and custom cards.</p>${B('copylink', 'Copy invite link', 'go')}<p style="font-size:14px">Room code: <b>${esc(S.code)}</b>. Voice chat happens in Discord.</p><h3>No link handy?</h3><p>Add their name in the lobby and mark their guesses from your screen.</p>`);
-const joinLinkSheet = () => sheet(`<h2>Join your friend group</h2><p>Paste the invite link from Discord (or just the invite token).</p><div class="q"><input id="invlink" autocomplete="off" aria-label="Invite link" placeholder="https://guesswho.tylermayberry.dev/?invite=..." value="${esc(S.inviteDraft)}">${B('useinvite', 'Join', 'go')}</div>`);
+const inviteSheet = () => sheet(`<h2>Invite your friends</h2><p>Paste this link into Discord — friends click it and drop straight into room <b>${esc(S.code)}</b>.</p>${B('copylink', 'Copy invite link', 'go')}<p style="font-size:14px">Room code: <b>${esc(S.code)}</b>. Voice chat happens in Discord.</p><h3>No screen handy?</h3><p>Add their name in the lobby and mark their guesses from your screen.</p>`);
 const moreSheet = () => sheet(`<h2>Round ${R.round}, room ${esc(S.code)}</h2><p><span class="net-dot${S.wsOk ? '' : ' off'}"></span>${S.wsOk ? 'Connected live' : 'Reconnecting...'}</p>${rulesHtml}${lead() ? `<h3>Add a friend to the next round</h3><div class="q"><input id="add" maxlength="16" autocomplete="off" aria-label="Friend's name" placeholder="Their name" value="${esc(S.add)}">${B('add', 'Add', 't')}</div>` : ''}<div class="row">${B('copylink', 'Copy invite link', 't')}${R.phase === 'play' && mineOpen() ? B('giveup', 'Give up and show my card') : ''}${playing() && !S.hideMe ? B('hideme', 'Hide my jester') : ''}${R.last?.length ? B('sheet:last', 'Who was everyone last round?') : ''}${lead() && R.phase === 'play' ? B('end', "Show everyone's card") : ''}${lead() ? B('tolobby', 'Back to lobby') : ''}${B('sheet:board', 'Scoreboard')}${B('leave', 'Leave room')}</div>`);
-const sheets = () => ({ info: infoSheet, card: cardSheet, settings: settingsSheet, know: knowSheet, ours: oursSheet, notes: notesSheet, next: nextSheet, got: gotSheet, own: ownSheet, cats: catsSheet, last: lastSheet, who: whoSheet, bulk: bulkSheet, how: () => sheet(`<h2>How to play</h2>${rulesHtml}`), board: boardSheet, invite: inviteSheet, joinlink: joinLinkSheet, more: moreSheet }[S.sheet]?.() || '');
+const sheets = () => ({ info: infoSheet, card: cardSheet, settings: settingsSheet, know: knowSheet, ours: oursSheet, notes: notesSheet, next: nextSheet, got: gotSheet, own: ownSheet, cats: catsSheet, last: lastSheet, who: whoSheet, bulk: bulkSheet, how: () => sheet(`<h2>How to play</h2>${rulesHtml}`), board: boardSheet, invite: inviteSheet, more: moreSheet }[S.sheet]?.() || '');
 
 // ---- Online screens
 const title = () => `<h1 class="ttl" aria-label="Guess your character">${word2('Guess your character')}</h1>`;
 const front = () => {
   const err = S.err ? `<p role="alert" class="err">${esc(S.err)}</p>` : '';
   if (auth === 'wait') return title() + scene(head(0, big('Who goes there?'))) + dock(`<h2>Connecting...</h2>${tools(B('one', 'Play on one screen', 'plain'), B('sheet:how', 'How to play', 'plain'))}`);
-  if (auth === 'out') return title() + scene(head(0, big('Who am I?'))) + dock(`<h2>Pass one screen with 2–8 friends</h2><p>Everyone sees every character except their own. Deal from 1,640+ cards, pick for each other, or let one player host.</p>${err}<div class="r2">${B('one', 'Play on one screen', 'go')}${B('sheet:joinlink', 'Have an invite link?', 't')}</div>${tools(B('sheet:how', 'How to play', 'plain'), B('sheet:bulk', 'Add pictures', 'plain'))}`);
-  if (auth === 'needname' || S.naming) return title() + scene(head(2, big(S.name || 'Your name?'), { cls: S.name.length > 13 ? 'long' : '' })) + dock(`<h2>What should we call you?</h2><div class="q"><input id="name" maxlength="16" autocomplete="nickname" aria-label="Your player name" placeholder="Your player name" value="${esc(S.name)}">${B('setname', "That's me", 'go')}</div><p>No password needed — your name and score stay saved on this device.</p>${err}${tools(person && S.naming ? B('cancelname', 'Cancel', 'plain') : '', B('one', 'Play on one screen', 'plain'), B('sheet:how', 'How to play', 'plain'), B('sheet:bulk', 'Add pictures', 'plain'))}`);
+  if (auth === 'offline') return title() + scene(head(0, big('Who am I?'))) + dock(`<h2>Play on one screen</h2>${err}<div class="r2">${B('one', 'Play on one screen', 'go')}${B('retry', 'Try online again', 't')}</div>${tools(B('sheet:how', 'How to play', 'plain'), B('sheet:bulk', 'Add pictures', 'plain'))}`);
+  if (auth === 'needname' || S.naming) return title() + scene(head(2, big(S.name || 'Your name?'), { cls: S.name.length > 13 ? 'long' : '' })) + dock(`<h2>What should we call you?</h2><div class="q"><input id="name" maxlength="16" autocomplete="nickname" aria-label="Your player name" placeholder="Your player name" value="${esc(S.name)}">${B('setname', "That's me", 'go')}</div><p>${S.join && !S.naming ? `Then you'll jump straight into room <b>${esc(S.join)}</b>.` : 'No login — your name and score stay saved on this device.'}</p>${err}${tools(person && S.naming ? B('cancelname', 'Cancel', 'plain') : '', B('one', 'Play on one screen', 'plain'), B('sheet:how', 'How to play', 'plain'), B('sheet:bulk', 'Add pictures', 'plain'))}`);
   const openRooms = rooms.map(r => B('open:' + r.code, `Join ${esc(r.leaderName || 'the')}'s room (${r.count})`, 't')).join('');
   return title() + scene(head(0, big('Hi, ' + person.name + '!'), { cls: person.name.length > 8 ? 'long' : '' })) + dock(`${err}${openRooms}${B('new', 'Make a room', 'go')}<div class="q"><input id="join" maxlength="12" autocomplete="off" autocapitalize="characters" aria-label="Room code" placeholder="Or type a room code" value="${esc(S.join)}">${B('join', 'Join', 's')}</div><p>${+person.pts || 0} points all time. <button class="link" data-a="naming">Change name</button></p>${tools(B('one', 'One screen', 'plain'), B('sheet:board', 'Scoreboard', 'plain'), B('sheet:how', 'How to play', 'plain'), B('sheet:bulk', 'Add pictures', 'plain'))}`);
 };
@@ -670,23 +654,9 @@ const go = async (k, v) => {
   snd.tap();
 
   if (k === 'one') { S.mode = 'one'; S.sheet = ''; return curtain(); }
+  if (k === 'retry') return connectGroup();
   if (k === 'sheet') { S.sheet = v; S.filter = ''; if (!v) clearBulkNote(); if (v === 'settings' || v === 'ours') refreshGroup(); draw(); move($('.sheet'), [{ transform: 'translateY(100%)' }, { transform: 'none' }], 280); return; }
   if (k === 'cancelname') { S.naming = false; S.name = person?.name || ''; S.err = ''; return draw(); }
-  if (k === 'useinvite') {
-    const rawIn = S.inviteDraft.trim();
-    let tok = rawIn, roomCode = '';
-    try {
-      const u = new URL(rawIn);
-      tok = u.searchParams.get('invite') || rawIn;
-      roomCode = (u.searchParams.get('room') || '').toUpperCase().replace(/[^A-Z2-9]/g, '');
-    } catch {}
-    if (!tok || tok.length < 8) { shake(); return toast('Paste the full invite link from Discord.'); }
-    S.invite = tok;
-    mem.set('gyc-invite', tok);
-    if (roomCode.length === 5) S.join = roomCode;
-    S.sheet = '';
-    return connectGroup();
-  }
   if (k === 'naming') { S.naming = true; draw(); $('#name')?.focus(); return; }
   if (k === 'setname') {
     const n = lim(S.name, 16);
@@ -823,7 +793,6 @@ app.addEventListener('input', e => {
   else if (i === 'ownin') S.draft = v;
   else if (i === 'notes') mem.set(notesKey(), v);
   else if (i === 'ours') S.ours = v;
-  else if (i === 'invlink') S.inviteDraft = v;
   else if (i === 'filter') { S.filter = v; draw(); }
   else if (i === 'join') S.join = v;
   else if (i === 'cat') { S.cat = v; const c = $('#catc'); if (c) c.textContent = v || 'What do they share?'; }
@@ -846,7 +815,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' && S.sheet) return go('sheet', '');
   if (e.target.tagName === 'INPUT' && e.key === 'Enter') {
     if (id === 'rename') return $('[data-a^="rename:"]')?.click();
-    const k = { name: 'setname', join: 'join', add: 'add', pickin: 'hlock', ownin: 'lock', cat: 'catnext', invlink: 'useinvite' }[id];
+    const k = { name: 'setname', join: 'join', add: 'add', pickin: 'hlock', ownin: 'lock', cat: 'catnext' }[id];
     if (k) go(k);
   }
 });
@@ -885,4 +854,4 @@ addEventListener('drop', e => {
 draw();
 enter();
 loadPics(() => { if (!busy && document.activeElement?.tagName !== 'INPUT') draw(); offerPics(); });
-if (S.invite) connectGroup();
+connectGroup();

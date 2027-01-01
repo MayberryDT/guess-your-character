@@ -8,19 +8,18 @@ Live at [https://guesswho.tylermayberry.dev](https://guesswho.tylermayberry.dev)
 
 ## Game modes
 
-- **Live rooms (with a group invite link):** Zero-login player name + saved device token. Supports direct room join links (`?room=ABCDE`), secret group invite links (`?invite=...`, stripped from the address bar after saving), category voting, 1-of-5 picking, swaps/`They don't know it` skips, server-side hidden-card and picture secrecy, custom cards, and an all-time scoreboard synced in real time via WebSocket Hibernation.
-- **Pass and play / Host mode (one screen):** Open [https://guesswho.tylermayberry.dev](https://guesswho.tylermayberry.dev) without an invite link and tap **Play on one screen** — no account or invite needed, and zero exposure of private group data.
+- **Live rooms:** Open the site, pick a player name (saved on your device — no login or password), tap **Make a room**, and share the `?room=ABCDE` invite link in Discord. Supports category voting, 1-of-5 picking, swaps/`They don't know it` skips, server-side hidden-card and picture secrecy, custom cards, and an all-time scoreboard synced in real time via WebSocket Hibernation.
+- **Pass and play / Host mode (one screen):** Tap **Play on one screen** from the front page anytime.
 
 ## Run locally
 
 There is no build step or `package.json` dependency install. Wrangler (`wrangler`) runs the Worker, SQLite Durable Objects, and static assets locally:
 
 ```sh
-printf 'GROUP_INVITE_TOKEN=local-dev-secret-change-me\n' > .dev.vars
 npx --no-install wrangler dev --port 8787 --local
 ```
 
-Open `http://localhost:8787` for one-screen mode, or `http://localhost:8787/?invite=local-dev-secret-change-me` for live rooms.
+Open `http://localhost:8787`.
 
 ## Deck, art, and sound
 

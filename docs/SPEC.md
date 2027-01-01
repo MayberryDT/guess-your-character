@@ -10,13 +10,13 @@ A fast, joyful party game for 2–8 friends staged as an animated jester show �
 
 - **Hosting:** Cloudflare Workers Static Assets (`wrangler.jsonc`, custom domain `guesswho.tylermayberry.dev`, `public/` served directly at zero Worker cost).
 - **Backend:** One plain-JS Worker (`src/worker.js`) + two SQLite-backed Durable Objects (within Free tier limits: 100,000 req/day, 13,000 GB-s/day, 5 GB storage, 100 classes):
-  - **`GroupHub`** (single instance for the group): validates `GROUP_INVITE_TOKEN` (Worker secret, never committed), registers device-token player identities, stores all-time scoreboard, `"They don't know it"` skip lists, shared `"Our own cards"`, and active room list (last 3 hours).
+  - **`GroupHub`** (single instance): registers device-token player identities, stores all-time scoreboard, `"They don't know it"` skip lists, shared `"Our own cards"`, and active room list (last 3 hours).
   - **`GameRoom`** (one instance per 5-char room code): runs `engine.js` server-authoritatively with **WebSocket Hibernation** (`ctx.acceptWebSocket`), filters hidden cards **server-side** so players never receive their own secret character, stores per-round shared pictures, and cleans up closed/stale rooms via DO alarm after 12 hours.
 - **Shared rules & deck:** Browser and Worker both import `deck.js` and `engine.js` directly — one source of truth, zero bundler, zero drift.
 
 ## User journeys
 
-1. **Group invite link (`?invite=<token>`):** Saves invite token and device token in `localStorage`, opens player-name setup (no email/password login), then shows active group rooms, all-time scoreboard, custom cards, and `Make a room`.
+1. **Open site (`guesswho.tylermayberry.dev`):** First-time visitors pick a player name (device token saved in `localStorage`, no email/password or invite token needed), then see `Make a room`, active rooms, room-code join, `One screen`, `Scoreboard`, `How to play`, and `Add pictures`.
 2. **Direct room join link (`?room=ABCDE` or `?room=ABCDE&invite=<token>`):** Drops the friend directly into room `ABCDE` (saving the group invite if included).
 3. **Live multi-device room (main event, Discord for voice):** Create/join 5-char rooms, pick mode (`Pick for each other`, `Deal from the deck`, `I'll host and pick`), vote on shared categories, pick 1-of-5 cards for a friend, swap or mark `"They don't know it"`, claim/judge guesses, share compressed room pictures, track tonight + all-time points, and reconnect seamlessly over WebSocket.
 4. **Uninvited / standalone play (`guesswho.tylermayberry.dev` without invite):** Opens cleanly into one-screen pass-and-play and host modes with zero access to the friend group's scoreboard, skips, custom cards, or active room list.

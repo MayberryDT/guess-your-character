@@ -27,21 +27,10 @@ const randomHex = bytes => {
 const randomCode = () =>
   Array.from({ length: 5 }, () => ALPHA[crypto.getRandomValues(new Uint8Array(1))[0] & 31]).join('');
 
-const sha256Bytes = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(String(s || ''))));
-const sha256Hex = async s =>
-  Array.from(await sha256Bytes(s), b => b.toString(16).padStart(2, '0')).join('');
-
-async function checkInvite(req, env, url) {
-  const secret = env.GROUP_INVITE_TOKEN;
-  if (!secret || typeof secret !== 'string' || secret.length < 8) return { ok: false, status: 500, error: 'Server invite token is not configured.' };
-  const isWs = url.pathname.startsWith('/ws/');
-  const got = req.headers.get('x-invite-token') || (isWs ? url.searchParams.get('invite') : '') || '';
-  if (!got) return { ok: false, status: 403, error: 'Invite link required for online rooms.' };
-  const [a, b] = await Promise.all([sha256Bytes(got), sha256Bytes(secret)]);
-  return crypto.subtle.timingSafeEqual(a, b)
-    ? { ok: true }
-    : { ok: false, status: 403, error: 'That invite link is not valid.' };
-}
+const sha256Hex = async s => {
+  const buf = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(String(s || ''))));
+  return Array.from(buf, b => b.toString(16).padStart(2, '0')).join('');
+};
 
 const hubStub = env => env.GROUP_HUB.get(env.GROUP_HUB.idFromName('main'));
 const roomStub = (env, code) => env.GAME_ROOM.get(env.GAME_ROOM.idFromName(code));
@@ -124,9 +113,6 @@ export default {
     if (!url.pathname.startsWith('/api/') && !url.pathname.startsWith('/ws/')) {
       return env.ASSETS.fetch(req);
     }
-
-    const inv = await checkInvite(req, env, url);
-    if (!inv.ok) return json({ error: inv.error }, inv.status);
 
     try {
       const hub = hubStub(env);
