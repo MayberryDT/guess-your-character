@@ -1,4 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#ea580c"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">GY</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="tile">
+      <rect width="64" height="64" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <!-- Stage gold backdrop and sunburst rays -->
+    <rect width="64" height="64" fill="#ffc928"/>
+    <g fill="#ffe073">
+      <path d="M32 32 10 0h15z"/>
+      <path d="M32 32 39 0h15z"/>
+      <path d="M32 32 64 6v16z"/>
+      <path d="M32 32 64 38v16z"/>
+      <path d="M32 32 54 64H39z"/>
+      <path d="M32 32 25 64H10z"/>
+      <path d="M32 32 0 58V42z"/>
+      <path d="M32 32 0 26V10z"/>
+    </g>
+    <!-- Wooden stage floor hint -->
+    <rect y="50" width="64" height="14" fill="#b5552d"/>
+    <rect y="48.5" width="64" height="3" fill="#7b3219"/>
+
+    <!-- Three-point jester hat matching the in-game mascot -->
+    <g stroke="#2b1033" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M21 31C23 19.5 27 13.5 32 10 37 13.5 41 19.5 43 31Z" fill="#2b1033"/>
+      <path d="M18 33C13.5 24.5 13 20 11.5 18 18.5 13 26.5 16.5 28.5 29Z" fill="#d92b3f"/>
+      <path d="M46 33C50.5 24.5 51 20 52.5 18 45.5 13 37.5 16.5 35.5 29Z" fill="#00757a"/>
+      <!-- Hat bells -->
+      <circle cx="11.5" cy="19" r="4.1" fill="#fff3b0"/>
+      <circle cx="52.5" cy="19" r="4.1" fill="#fff3b0"/>
+      <circle cx="32" cy="10.5" r="4.4" fill="#fff3b0"/>
+    </g>
+
+    <!-- Forehead character card slapped across the hat band -->
+    <g transform="rotate(-3.5 32 41)">
+      <rect x="13" y="29" width="38" height="29" rx="7" fill="#2b1033" opacity=".32"/>
+      <rect x="13" y="26" width="38" height="29" rx="7" fill="#fffaf0" stroke="#2b1033" stroke-width="3"/>
+      <!-- Bold hand-drawn question mark (font-independent) -->
+      <path d="M26.8 36.8c0-2.9 2.3-4.6 5.4-4.6 3.2 0 5.3 1.7 5.3 4.3 0 2.3-1.3 3.5-3.4 4.5-1.4.7-1.9 1.3-1.9 2.5" fill="none" stroke="#d92b3f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32.2" cy="48.8" r="2.5" fill="#d92b3f"/>
+    </g>
+  </g>
+  <!-- Crisp outer border for light and dark UI surfaces -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="none" stroke="#2b1033" stroke-width="3"/>
 </svg>

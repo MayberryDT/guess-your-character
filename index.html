@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guess your character</title>
+<meta name="description" content="A party game for two to eight friends, staged as an animated jester show. Everyone sees every character except their own, asks yes-or-no questions out loud, and tries to guess who they are. Play on one shared screen or with a host, with 1,500+ characters, public-domain art, and custom pictures.">
+<meta property="og:title" content="Guess your character">
+<meta property="og:description" content="A party game for two to eight friends, staged as an animated jester show. Like Hedbanz, Guess Who, or Who Am I.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffc928">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rays"></div><div id="floor"></div><div id="cl" class="cur"></div><div id="cr" class="cur"></div>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="fx"></div><canvas id="conf"></canvas>
+<input type="file" id="file" accept="image/*" hidden><input type="file" id="files" accept="image/*" multiple hidden><input type="file" id="dir" webkitdirectory multiple hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
